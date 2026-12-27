@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "redirects": [
+    { "source": "/about-us/", "destination": "/about", "permanent": true },
+    { "source": "/contacts/", "destination": "/contact", "permanent": true }
+  ]
+}

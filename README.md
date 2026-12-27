@@ -10,6 +10,13 @@ npm run check     # types
 npm test          # needs a build first
 ```
 
+## Hosting
+
+- **Vercel:** import the repository; `vercel.json` selects Astro. Leave the build command and output directory at their defaults, and add the variables from `.env.example` under Environment Variables.
+- **Any Node server:** `npm run build && npm start`.
+
+The contact form's repeat-sender limit is held in memory, so on Vercel it applies per running instance.
+
 ## Before launch
 
 - **Contact form:** set the variables in `.env.example` on the server. Until then the form says it is unavailable and gives the email address.
