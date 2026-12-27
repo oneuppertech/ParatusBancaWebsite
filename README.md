@@ -1,4 +1,4 @@
-# Paratus Banca website
+# KFK Paratus website
 
 Astro site with a Three.js globe. Pages are prerendered; `/api/contact` runs on a Node server.
 
@@ -20,10 +20,11 @@ The contact form's repeat-sender limit is held in memory, so on Vercel it applie
 ## Before launch
 
 - **Contact form:** set the variables in `.env.example` on the server. Until then the form says it is unavailable and gives the email address.
-- **Logo:** `src/components/Logo.astro` is a typeset wordmark. The previous site had no logo file.
-- **Red:** `--red` in `src/styles/global.css` is the working `#C8102E` from the brief. The globe's lighter red is set in `src/scripts/globe.ts`.
+- **Regulatory status:** `status` in `src/data/company.ts` was supplied by the company and is not independently verified. Add `regulator` and `licence` before launch.
+- **Logo:** traced from supplied artwork into `src/assets/brand`. Replace it with the designer's vector file if one exists.
+- **Biographies:** three of the four describe the role only. Each person should supply and approve their own.
 - **Press:** articles in `src/content/press` are samples. Set `sample: false` once approved; this also allows search engines to index them.
-- **Legal review:** service terms, Privacy Policy and Terms and Conditions are drafts.
+- **Legal review:** service terms and all policy pages are drafts.
 
 ## Where content lives
 

@@ -123,7 +123,7 @@ export async function createGlobe(canvas: HTMLCanvasElement, options: GlobeOptio
   earth.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   earth.wrapS = RepeatWrapping; // avoids a seam in the relief lookup
 
-  const red = new Color().setStyle('#ff3044', '');
+  const red = new Color().setStyle('#ff2a24', '');
   const scene = new Scene();
   const camera = new PerspectiveCamera(28, 1, 0.1, 30);
   const rig = new Group(); // pointer parallax
@@ -162,17 +162,17 @@ export async function createGlobe(canvas: HTMLCanvasElement, options: GlobeOptio
           vec3 rim = normalize(vec3(.9, -.15, -.1));
           float diff = max(dot(n, key), 0.);
           float back = max(dot(n, rim), 0.);
-          vec3 sea = vec3(.028, .010, .014) + vec3(.075, .018, .028) * diff;
-          sea += vec3(.55, .12, .14) * pow(max(dot(reflect(-key, flatN), v), 0.), 26.) * .32;
-          vec3 ground = mix(vec3(.22, .05, .066), vec3(.56, .23, .22), smoothstep(.02, .6, m.b));
+          vec3 sea = vec3(.028, .010, .014) + vec3(.078, .014, .016) * diff;
+          sea += vec3(.58, .10, .08) * pow(max(dot(reflect(-key, flatN), v), 0.), 26.) * .32;
+          vec3 ground = mix(vec3(.23, .045, .042), vec3(.58, .23, .20), smoothstep(.02, .6, m.b));
           vec3 c = mix(sea, ground * (.2 + 1.15 * diff), land);
-          c += vec3(.55, .05, .09) * back * (.25 + .5 * land);
+          c += vec3(.60, .03, .03) * back * (.25 + .5 * land);
           // thin luminous coastline
           float coast = 1. - abs(m.g - .5) * 2.;
-          c += vec3(.75, .12, .15) * smoothstep(.2, 1., coast) * .38;
+          c += vec3(.80, .09, .07) * smoothstep(.2, 1., coast) * .38;
           c += vec3(1., .36, .27) * smoothstep(.2, .75, m.r) * land * 1.25;
           float f = pow(1. - max(dot(flatN, v), 0.), 3.2);
-          c += vec3(.92, .09, .15) * f * .6;
+          c += vec3(.98, .05, .04) * f * .6;
           gl_FragColor = vec4(c, 1.);
         }`,
     }),
@@ -187,7 +187,7 @@ export async function createGlobe(canvas: HTMLCanvasElement, options: GlobeOptio
       fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){
         float d = max(dot(normalize(-vN), normalize(vV)), 0.);
         float side = .55 + .45 * smoothstep(-.6, .8, dot(normalize(vN), normalize(vec3(.8,.25,0.))));
-        gl_FragColor = vec4(.86, .07, .14, pow(d / .56, 4.6) * .36 * side); }`,
+        gl_FragColor = vec4(.92, .04, .04, pow(d / .56, 4.6) * .36 * side); }`,
     }),
   );
   rig.add(atmosphere);
@@ -235,7 +235,7 @@ export async function createGlobe(canvas: HTMLCanvasElement, options: GlobeOptio
         vA = smoothstep(0., .45, facing) * (.26 + .3 * tw * step(.7, seed.x) + .5 * vHot);
         gl_PointSize = uScale * (.0072 + .005 * vHot); gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `varying float vA; varying float vHot; void main(){ float d = length(gl_PointCoord - .5);
-        gl_FragColor = vec4(mix(vec3(1.,.2,.26), vec3(1.,.66,.56), vHot), vA * smoothstep(.5, .28, d)); }`,
+        gl_FragColor = vec4(mix(vec3(1.,.17,.14), vec3(1.,.66,.56), vHot), vA * smoothstep(.5, .28, d)); }`,
   })));
 
   /* Drifting dust ----------------------------------------------------- */
@@ -249,7 +249,7 @@ export async function createGlobe(canvas: HTMLCanvasElement, options: GlobeOptio
     new ShaderMaterial({
       transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uScale: scale, uTime: clock },
       vertexShader: `uniform float uScale; uniform float uTime; varying float vA; void main(){ vA = .18 + .28 * (.5 + .5 * sin(uTime * .5 + position.x * 30.)); gl_PointSize = uScale * .0085; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
-      fragmentShader: `varying float vA; void main(){ gl_FragColor = vec4(1.,.32,.36, vA * smoothstep(.5,.1,length(gl_PointCoord-.5))); }`,
+      fragmentShader: `varying float vA; void main(){ gl_FragColor = vec4(1.,.28,.24, vA * smoothstep(.5,.1,length(gl_PointCoord-.5))); }`,
     }),
   );
   rig.add(dustPoints);
@@ -267,7 +267,7 @@ export async function createGlobe(canvas: HTMLCanvasElement, options: GlobeOptio
       float r = length(vP); float t = fract(uTime * .26 + vPhase);
       float ring = smoothstep(.07, .0, abs(r - t * .92)) * (1. - t) * .75;
       float core = smoothstep(.17, .09, r); float halo = exp(-r * 5.5) * .7 * smoothstep(1., .6, r);
-      gl_FragColor = vec4(mix(vec3(1.,.19,.26), vec3(1.,.93,.9), core), clamp(core + halo + ring, 0., 1.)); }`,
+      gl_FragColor = vec4(mix(vec3(1.,.15,.12), vec3(1.,.93,.9), core), clamp(core + halo + ring, 0., 1.)); }`,
   }), names.length);
   const matrix = new Matrix4();
   const quaternion = new Quaternion();

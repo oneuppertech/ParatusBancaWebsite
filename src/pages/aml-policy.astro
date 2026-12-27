@@ -1,0 +1,27 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { company } from '../data/company';
+---
+<Legal title="AML and KYC Policy" description="How KFK Paratus Ltd works to prevent money laundering, terrorist financing and other financial crime.">
+  <p class="lead">{company.name} does not permit its services to be used for money laundering, terrorist financing, proliferation financing, fraud or any other financial crime.</p>
+  <h2>The law we follow</h2>
+  <p>This policy is based on the Money Laundering (Prevention and Prohibition) Act 2022, the Terrorism (Prevention and Prohibition) Act 2022 and the regulations made under them that apply to our business.</p>
+  <h2>Who it applies to</h2>
+  <p>It applies to our directors, employees, agents, customers and partners, and to every service we provide.</p>
+  <h2>Knowing our customers</h2>
+  <p>We verify every customer before providing a service. We may ask for:</p>
+  <ul><li>Government-issued identification and a recent photograph</li><li>Bank Verification Number (BVN) or National Identification Number (NIN)</li><li>Proof of address</li><li>For a business, its registration documents and details of its directors, signatories and beneficial owners</li><li>The purpose of the transaction and the source of funds</li></ul>
+  <p>We do not open anonymous accounts or accept fictitious names. If we cannot complete our checks, we will not proceed.</p>
+  <h2>Higher-risk relationships</h2>
+  <p>We apply further checks where the risk is greater. This includes politically exposed persons, complex ownership structures, unusual transactions and higher-risk countries.</p>
+  <h2>Sanctions screening</h2>
+  <p>We screen customers and relevant parties against applicable sanctions lists. We do not do business with anyone the law prohibits us from serving.</p>
+  <h2>Monitoring and reporting</h2>
+  <p>We monitor activity for anything inconsistent with what we know about a customer. We report suspicious transactions, and other transactions the law requires, to the Nigerian Financial Intelligence Unit. The law does not allow us to tell a customer that a report has been made.</p>
+  <h2>Records</h2>
+  <p>We keep identification and transaction records for at least five years after a transaction or relationship ends, or for longer where the law requires it.</p>
+  <h2>Responsibility and training</h2>
+  <p>Senior management is responsible for this policy. Employees receive training relevant to their work and must report concerns to the person responsible for compliance.</p>
+  <h2>Report a concern</h2>
+  <p>If you suspect that our name or services are being misused, email <a href={`mailto:${company.email}`}>{company.email}</a> or call <a href={company.phoneHref}>{company.phone}</a>.</p>
+</Legal>

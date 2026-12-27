@@ -51,7 +51,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       host: env.SMTP_HOST, port, secure: port === 465, requireTLS: port !== 465 && env.SMTP_ALLOW_INSECURE !== 'true',
       auth: { user: env.SMTP_USER, pass: env.SMTP_PASS }, connectionTimeout: 10_000, socketTimeout: 15_000,
     }).sendMail({
-      from: { name: 'Paratus Banca website', address: env.CONTACT_FROM || env.SMTP_USER },
+      from: { name: 'KFK Paratus website', address: env.CONTACT_FROM || env.SMTP_USER },
       to: env.CONTACT_TO || 'kfk@paratusbanca.com',
       replyTo: { name: data.name, address: data.email },
       subject: `[${categories[data.category]}] ${data.subject}`,

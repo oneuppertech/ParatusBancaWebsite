@@ -1,12 +1,19 @@
 /**
  * Corporate details as published on www.paratusbanca.com in December 2026.
- * That site trades as "K.F.K Paratus Ltd"; the name below follows the redesign brief.
+ * The name and regulatory status were supplied by the company.
  * Leave a field empty rather than guess, and the site will omit it.
  */
 export const company = {
-  name: 'PARATUS BANCA LTD',
-  shortName: 'Paratus Banca',
+  name: 'KFK PARATUS LTD',
+  shortName: 'KFK Paratus',
   city: 'Lagos, Nigeria',
+  /**
+   * Regulatory status, as stated by the company. Add the regulator and licence number once
+   * confirmed, e.g. regulator: 'Central Bank of Nigeria', licence: '…'; both then appear beside it.
+   */
+  status: 'Registered and approved lender (Other Financial Institution)',
+  regulator: '',
+  licence: '',
   street: '14 Oremiji Street, Computer Village, Ikeja',
   phone: '+234 802 525 3804',
   phoneHref: 'tel:+2348025253804',
@@ -17,6 +24,17 @@ export const company = {
   statement:
     'Accessible financial solutions for individuals and businesses, from lending and credit facilities to payments and international remittance.',
 };
+
+export const policies = [
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms and Conditions', href: '/terms' },
+  { label: 'AML and KYC Policy', href: '/aml-policy' },
+  { label: 'Responsible Lending', href: '/responsible-lending' },
+  { label: 'Complaints', href: '/complaints' },
+];
+
+/** One line, e.g. for the footer. */
+export const statusLine = [company.status, company.regulator && `regulated by the ${company.regulator}`, company.licence && `licence ${company.licence}`].filter(Boolean).join(', ');
 
 export const nav = [
   { label: 'Home', href: '/' },

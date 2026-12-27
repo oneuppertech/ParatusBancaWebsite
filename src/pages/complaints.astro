@@ -1,0 +1,16 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { company } from '../data/company';
+---
+<Legal title="Complaints" description="How to make a complaint to KFK Paratus Ltd and what happens next.">
+  <p class="lead">If something has gone wrong, tell us. We want the chance to put it right.</p>
+  <h2>How to complain</h2>
+  <p>Email <a href={`mailto:${company.email}`}>{company.email}</a>, call <a href={company.phoneHref}>{company.phone}</a> or use our <a href="/contact?category=support&subject=Complaint#enquiry">enquiry form</a>. You can also write to us at {company.street}, {company.city}.</p>
+  <h2>What to include</h2>
+  <ul><li>Your name and contact details</li><li>Your loan or request reference, if you have one</li><li>What happened, and when</li><li>What you would like us to do</li></ul>
+  <p>Please do not send passwords, PINs or full card details.</p>
+  <h2>What happens next</h2>
+  <p>We will acknowledge your complaint, look into it and reply with our decision and the reasons for it. If we need more time, we will tell you.</p>
+  <h2>If you are not satisfied</h2>
+  <p>Ask us to refer the matter to senior management. You may also contact the relevant regulator. The Federal Competition and Consumer Protection Commission handles consumer complaints, and the Nigeria Data Protection Commission handles complaints about personal data.</p>
+</Legal>

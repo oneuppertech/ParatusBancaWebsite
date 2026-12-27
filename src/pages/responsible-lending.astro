@@ -1,0 +1,24 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { company } from '../data/company';
+---
+<Legal title="Responsible Lending" description="How KFK Paratus Ltd assesses loan applications, including the credit bureau search before disbursement.">
+  <p class="lead">A loan should help the person who takes it. This policy explains the checks {company.name} makes before lending, and what you can expect from us.</p>
+  <h2>Credit bureau search</h2>
+  <p>We search credit bureau records before we disburse any loan. We ask for your consent first. If you do not agree, we cannot continue with the application.</p>
+  <p>The search helps us confirm your identity, understand your existing commitments and see how earlier borrowing has been repaid. It is one part of our decision. A limited or imperfect history does not automatically mean a refusal.</p>
+  <h2>What else we consider</h2>
+  <ul><li>Your identity and KYC information</li><li>Your income or the cash flow of your business</li><li>Your existing loans and regular commitments</li><li>The purpose, amount and period of the loan</li></ul>
+  <h2>Before you accept</h2>
+  <p>We set out the amount, interest, fees, total cost, repayment dates and consequences of late payment in writing. Take the time to read them, and ask us about anything that is unclear.</p>
+  <h2>When we disburse</h2>
+  <p>We release funds only when verification, the credit bureau search and our assessment are complete, and you have accepted the offer.</p>
+  <h2>If we decline</h2>
+  <p>We will tell you. If a credit report contributed to the decision, you may ask the bureau for a copy and dispute any error in it.</p>
+  <h2>If you have difficulty repaying</h2>
+  <p>Contact us as early as you can, so that we can discuss the options available. We treat customers with respect when recovering a debt. We do not threaten them, shame them publicly or contact people who have no connection to the loan.</p>
+  <h2>Credit reporting</h2>
+  <p>We may report repayments, including late and missed payments, to credit bureaus. See our <a href="/privacy">Privacy Policy</a>.</p>
+  <h2>Contact</h2>
+  <p>Email <a href={`mailto:${company.email}`}>{company.email}</a> or call <a href={company.phoneHref}>{company.phone}</a>.</p>
+</Legal>

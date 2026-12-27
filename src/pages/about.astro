@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
+import { statusLine } from '../data/company';
 import orbit from '../assets/stills/orbit.webp';
 import atlantic from '../assets/stills/atlantic.webp';
 const values = [
@@ -14,13 +15,13 @@ const values = [
   ['Responsibility', 'We verify, assess and explain before we commit, and expect the same care in return.'],
 ];
 ---
-<Base title="About" description="Paratus Banca Ltd is a technology-driven financial services business in Lagos. Read about our story, vision, mission and values.">
+<Base title="About" description="KFK Paratus Ltd is a technology-driven financial services business in Lagos. Read about our story, vision, mission and values.">
   <PageHero image={orbit} lead="Our ambition is to become a trusted force at the heart of financial services, enabling businesses to grow, connect and expand across Africa and beyond.">Built on Trust.<br />Driven by Excellence.</PageHero>
 
   <section class="section"><div class="wrap two">
     <h2 data-reveal>Company overview</h2>
     <div data-reveal><p class="big serif">Paratus provides accessible financial solutions designed to support individuals and businesses.</p>
-      <p>From credit facilities and lending to payments and international remittance, we connect customers with practical financial options through trusted partners and digital platforms. Some of these services rely on banks and other licensed institutions, and we are open about where their role begins.</p></div>
+      <p>From credit facilities and lending to payments and international remittance, we connect customers with practical financial options through trusted partners and digital platforms. Some of these services rely on banks and other licensed institutions, and we are open about where their role begins.</p><p class="status">{statusLine}</p></div>
   </div></section>
 
   <section class="story"><Image src={atlantic} alt="Routes of light linking the Americas and Africa across the Atlantic" widths={[800, 1600]} sizes="(max-width: 60rem) 100vw, 50vw" />
@@ -42,7 +43,7 @@ const values = [
   <section class="section"><div class="wrap commitments">
     <article data-reveal><h3>Technology and innovation</h3><p>Customers can begin with an online enquiry. Partners follow facilities, transactions and requests through a dedicated portal. We add technology when it gives people a clearer view, not for its own sake.</p><a class="link" href="/services#financial-technology"><span>See the Partner Portal</span><Icon name="arrow" /></a></article>
     <article data-reveal><h3>Commitment to customers</h3><p>We aim to explain requirements at the start, tell you when something changes and give you a direct answer, including when that answer is no.</p><a class="link" href="/contact"><span>Contact our team</span><Icon name="arrow" /></a></article>
-    <article data-reveal><h3>Responsible business practices</h3><p>We carry out KYC checks, assess applications and ask about the purpose of funds. We do not guarantee approvals, and we do not present decisions made by banks as our own.</p><a class="link" href="/services"><span>Read our service terms</span><Icon name="arrow" /></a></article>
+    <article data-reveal><h3>Responsible business practices</h3><p>We carry out KYC checks and a credit bureau search before any loan is disbursed, and we ask about the purpose of funds. We do not guarantee approvals, and we do not present decisions made by banks as our own.</p><a class="link" href="/responsible-lending"><span>Read our lending policy</span><Icon name="arrow" /></a></article>
   </div></section>
   <Cta />
 </Base>
@@ -51,6 +52,7 @@ const values = [
   .two h2 { font-size: var(--t-2); }
   .big { font-size: clamp(1.9rem, 3.1vw, 3.1rem); line-height: 1.16; margin-bottom: 2rem; }
   .big + p { max-width: 42rem; color: var(--graphite); }
+  .status { margin-top: 1.75rem; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 3px solid var(--red); font-weight: 600; }
   .story { display: grid; grid-template-columns: 1fr 1fr; }
   .story img { width: 100%; height: 100%; min-height: 34rem; object-fit: cover; }
   .story > div { padding: clamp(3.5rem, 7vw, 7.5rem) clamp(1.5rem, 6vw, 7rem); align-content: center; }
@@ -64,7 +66,7 @@ const values = [
   dl > div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0.4rem 2rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
   dl > div:last-child { border-bottom: 1px solid var(--line); }
   dt { font-size: var(--t-3); } dd { color: var(--graphite); }
-  .philosophy { background: var(--red); color: #fff; padding: var(--section) 0; }
+  .philosophy { background: linear-gradient(170deg, var(--red), var(--red-deep)); color: #fff; padding: var(--section) 0; }
   .philosophy h2 { max-width: 17ch; } .philosophy p { max-width: 42rem; margin: 2rem 0 0 auto; }
   .commitments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem clamp(2rem, 5vw, 5rem); }
   .commitments p { margin: 1rem 0; color: var(--graphite); }

@@ -7,12 +7,12 @@ import { categories } from '../lib/enquiry';
 import africa from '../assets/stills/west-africa.webp';
 const routes = [
   ['general', 'General enquiries', 'Questions about the company and how we work.'],
-  ['service', 'Business enquiries', 'Loans, facilities, Proof of Funds, remittance and advice.'],
+  ['service', 'Business enquiries', 'Loans, facilities, Financial Support Evidence, remittance and advice.'],
   ['partnership', 'Partnership enquiries', 'For institutions and businesses that want to work with us.'],
   ['support', 'Customer support', 'Help with an existing application, facility or request.'],
 ];
 ---
-<Base title="Contact Us" description="Contact Paratus Banca Ltd in Lagos by telephone, email or online enquiry form.">
+<Base title="Contact Us" description="Contact KFK Paratus Ltd in Lagos by telephone, email or online enquiry form.">
   <PageHero image={africa} lead="Tell us what you need. We will direct your message to the right person.">Let's Start a Conversation.</PageHero>
   <section class="section" id="enquiry"><div class="wrap grid">
     <div class="details">
@@ -36,7 +36,7 @@ const routes = [
       <div class="f"><label for="subject">Subject</label><input id="subject" name="subject" required maxlength="150" /></div>
       <div class="f"><label for="message">Message</label><textarea id="message" name="message" rows="6" required maxlength="5000" aria-describedby="hint"></textarea><p id="hint" class="hint">Please leave out bank details, passwords and identity numbers.</p></div>
       <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
-      <div class="f check"><input id="consent" name="consent" type="checkbox" value="yes" required /><label for="consent">I agree that Paratus Banca may use these details to respond to my enquiry, as described in the <a href="/privacy">Privacy Policy</a>.</label></div>
+      <div class="f check"><input id="consent" name="consent" type="checkbox" value="yes" required /><label for="consent">I agree that KFK Paratus may use these details to respond to my enquiry, as described in the <a href="/privacy">Privacy Policy</a>.</label></div>
       <button class="btn" type="submit">Send Enquiry<Icon name="arrow" /></button>
       <p class="status" role="status" tabindex="-1"></p>
     </form>

@@ -1,9 +1,9 @@
-/* Brand tokens. --red is the working red from the brief; replace it with the official value once
-   the brand assets are confirmed and every tint below follows. */
+/* Brand tokens. --red and --red-deep are the two ends of the gradient in the official logo. */
 :root {
-  --red: #c8102e;
-  --red-lit: oklch(from var(--red) calc(l + 0.085) calc(c + 0.015) h);
-  --red-deep: #a50d26;
+  --red: #e60000;
+  --red-text: #c40000; /* small red text on light backgrounds */
+  --red-lit: oklch(from var(--red) calc(l + 0.05) c h);
+  --red-deep: #a40000;
   --burgundy: #790b1b;
   --black: #111111;
   --ink: #171415;
@@ -64,7 +64,7 @@ p { text-wrap: pretty; }
 .btn.white:hover { background: var(--black); border-color: var(--black); color: #fff; }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-.link { display: inline-flex; align-items: center; gap: 0.65rem; padding-block: 0.4rem; font-weight: 600; text-decoration: none; color: var(--red); }
+.link { display: inline-flex; align-items: center; gap: 0.65rem; padding-block: 0.4rem; font-weight: 600; text-decoration: none; color: var(--red-text); }
 .link span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 0.15rem; }
 .link svg { width: 1.05rem; height: 1.05rem; transition: transform 0.4s var(--ease); }
 .dark .link { color: #fff; }
@@ -94,7 +94,7 @@ details.acc > div { padding: 0 2.5rem 1.5rem 0; color: var(--graphite); max-widt
 .prose li + li { margin-top: 0.45rem; }
 .prose li::marker { color: var(--red); }
 
-.sample { display: inline-block; padding: 0.12rem 0.55rem; border: 1px solid currentColor; color: var(--red); font-size: 0.82rem; font-weight: 600; line-height: 1.4; }
+.sample { display: inline-block; padding: 0.12rem 0.55rem; border: 1px solid currentColor; color: var(--red-text); font-size: 0.82rem; font-weight: 600; line-height: 1.4; }
 .dark .sample { color: #fff; }
 
 /* Entrances only run when script is available and motion is welcome. */

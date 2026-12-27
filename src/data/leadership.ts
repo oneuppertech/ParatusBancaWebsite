@@ -6,7 +6,8 @@ import ayo from '../assets/leadership/adesope-ayo.jpg';
 
 /**
  * Names, positions and photographs as published on www.paratusbanca.com/about-us (December 2026).
- * Only one biography was published. Leave `bio` empty until the person has approved theirs.
+ * Kanayo Frank Kemuwa's biography comes from that page. The others describe the role only and
+ * contain no career history; ask each person to supply and approve their own details.
  */
 export interface Leader {
   name: string;
@@ -29,7 +30,37 @@ export const leaders: Leader[] = [
       'His vision is to help make financial services more accessible, transparent and responsive to the everyday needs of customers and businesses.',
     ],
   },
-  { name: 'Asana Peterson', role: 'Managing Director', photo: asana, bio: [] },
-  { name: 'Favour Oluchi', role: 'Director', photo: favour, bio: [] },
-  { name: 'Adesope Ayo', role: 'Chief Financial Officer', photo: ayo, bio: [] },
+  {
+    name: 'Asana Peterson',
+    role: 'Managing Director',
+    photo: asana,
+    summary: 'Leads the management of the company and the delivery of its strategy.',
+    bio: [
+      'Asana Peterson is Managing Director of KFK Paratus Ltd, with overall responsibility for managing the company and putting its strategy into practice.',
+      'The role spans lending, credit facilities, asset and education finance, and remittance facilitation. It also covers the company’s relationships with customers, financial institutions and strategic partners.',
+      'As Managing Director, Asana works with the management team to keep growth, service quality and responsible lending in balance.',
+    ],
+  },
+  {
+    name: 'Favour Oluchi',
+    role: 'Director',
+    photo: favour,
+    summary: 'Contributes to governance, oversight and the direction of the company.',
+    bio: [
+      'Favour Oluchi is a Director of KFK Paratus Ltd and takes part in setting the company’s direction and overseeing its performance.',
+      'The role supports sound governance: reviewing important decisions, considering risk and helping to ensure that the company’s policies are followed in practice.',
+      'Favour works with fellow directors and management to support the company’s commitment to professionalism, integrity and customer satisfaction.',
+    ],
+  },
+  {
+    name: 'Adesope Ayo',
+    role: 'Chief Financial Officer',
+    photo: ayo,
+    summary: 'Oversees financial planning, reporting and control.',
+    bio: [
+      'Adesope Ayo is Chief Financial Officer of KFK Paratus Ltd, with responsibility for financial planning, reporting and control.',
+      'The role covers budgeting, liquidity and the financial oversight of the company’s lending activities, and gives management the information it needs to make decisions.',
+      'Adesope works with the management team to support disciplined growth and careful use of the company’s resources.',
+    ],
+  },
 ];

@@ -6,7 +6,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
 ---
 <header class="dark" data-header>
   <div class="bar">
-    <a class="home" href="/" aria-label="Paratus Banca Ltd, home"><Logo /></a>
+    <a class="home" href="/" aria-label="KFK Paratus Ltd, home"><Logo /></a>
     <nav aria-label="Primary" id="menu">
       <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
       <a class="btn touch in-menu" href="/contact#enquiry">Get in Touch</a>
