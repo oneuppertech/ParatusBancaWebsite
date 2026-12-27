@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company } from '../data/company';
+interface Props { title: string; description: string; image?: string; type?: string; noindex?: boolean }
+const { title, description, image = '/og.jpg', type = 'website', noindex = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const full = title.includes('Paratus Banca') ? title : `${title} | Paratus Banca`;
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: company.name, url: Astro.site?.href, email: company.email,
+  telephone: company.phoneHref.slice(4),
+  address: { '@type': 'PostalAddress', streetAddress: company.street, addressLocality: 'Lagos', addressCountry: 'NG' },
+  ...(company.social.length && { sameAs: company.social.map((s) => s.url) }),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#111111" />
+    <meta property="og:site_name" content="Paratus Banca" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(org)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      const seen = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach((el) => seen.observe(el));
+    </script>
+  </body>
+</html>

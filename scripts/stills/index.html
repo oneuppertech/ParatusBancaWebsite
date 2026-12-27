@@ -1,0 +1,7 @@
+<!doctype html><style>html,body{margin:0;background:#0b0708;height:100%}canvas{display:block;width:100vw;height:100vh}body{background:radial-gradient(80% 90% at 62% 45%,#3a0a14 0,#17070a 50%,#0b0708 100%)}body.bare{background:none}html:has(.bare){background:none}</style><body><canvas></canvas>
+<script type="module">
+import { createGlobe } from '/src/scripts/globe.ts';
+const o = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+if (o.bare) document.body.className = 'bare';
+createGlobe(document.querySelector('canvas'), { still: true, ...o, onReady: () => { document.title = 'ready'; } }).catch(e => { document.title = 'error ' + e; });
+</script>

@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeroGlobe from '../components/HeroGlobe.astro';
+import PortalVisual from '../components/PortalVisual.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ArticleMeta from '../components/ArticleMeta.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import { services } from '../data/services';
+import { leaders } from '../data/leadership';
+import { sortPosts } from '../lib/press';
+import europe from '../assets/stills/europe.webp';
+const posts = sortPosts(await getCollection('press'));
+const lead = posts.find((p) => p.data.featured) ?? posts[0];
+const others = posts.filter((p) => p !== lead).slice(0, 2);
+const reasons = [
+  ['Customer-focused solutions', 'We start with your purpose and circumstances, then discuss what fits.'],
+  ['Technology-driven delivery', 'Online enquiries and a Partner Portal keep requests moving and visible.'],
+  ['Professionalism and integrity', 'We explain terms, limits and third-party decisions before you commit.'],
+  ['Responsive support', 'Reach our team by telephone, email or online, and speak to a person.'],
+  ['Responsible practice', 'Verification and assessment come first, because finance should be sustainable.'],
+  ['Strategic relationships', 'We work with banks and other partners to serve needs that cross borders.'],
+];
+---
+<Base title="Paratus Banca | Finance for a Connected World" description="Paratus Banca Ltd provides personal and business loans, credit facilities, asset and education finance, payments and international remittance from Lagos, Nigeria.">
+  <section class="hero dark">
+    <HeroGlobe />
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker">FINANCIAL SOLUTIONS. REDEFINED.</p>
+        <h1>Finance for a <em>Connected</em> World.</h1>
+        <p class="lead">We provide innovative and trusted financial solutions that connect businesses, capital and opportunities across markets.</p>
+        <div class="actions"><a class="btn" href="/services">Explore Our Services<Icon name="arrow" /></a><a class="btn ghost" href="/about">About Paratus</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="who section">
+    <div class="wrap">
+      <h2 data-reveal>Financial Excellence.<br />Built Around You.</h2>
+      <div data-reveal>
+        <p class="lead">Paratus Banca Ltd is a technology-driven financial services business based in Lagos. From credit facilities and lending to payments and international remittance, we connect customers with practical financial options.</p>
+        <p>We work through trusted partners and digital platforms, and our focus is on making financial services simpler, more accessible and more convenient. We pursue it with professionalism, a commitment to customer satisfaction and responsible business practices.</p>
+        <a class="link" href="/about"><span>Learn More</span><Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services section mist">
+    <div class="wrap">
+      <div class="intro" data-reveal><h2>Our Services</h2><p class="lead">Practical finance for people, families and businesses.</p></div>
+      <ul>
+        {services.map((s, i) => (
+          <li class:list={{ wide: i === 0 }}>
+            <Icon name={s.icon} size={i === 0 ? 52 : 38} />
+            <div><h3>{s.title}</h3><p>{s.short}</p><a class="link" href={`/services#${s.id}`} aria-label={`Learn more about ${s.title}`}><span>Learn More</span><Icon name="arrow" /></a></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="red"><h2 data-reveal>Why Businesses Choose Paratus.</h2></div>
+    <dl class="dark">{reasons.map(([t, d]) => <div data-reveal><dt class="serif">{t}</dt><dd>{d}</dd></div>)}</dl>
+  </section>
+
+  <section class="tech dark section">
+    <div class="wrap">
+      <div data-reveal>
+        <h2>Technology at the Heart of Finance.</h2>
+        <p class="lead">Good technology removes the uncertainty from finance. Ours is designed to show people where they stand.</p>
+        <p>Through the Paratus Partner Portal, approved partners can follow facilities, transactions, expiry dates and Proof of Funds requests, download reports and message our team.</p>
+        <a class="link" href="/services#financial-technology"><span>About the Partner Portal</span><Icon name="arrow" /></a>
+      </div>
+      <div data-reveal><PortalVisual /></div>
+    </div>
+  </section>
+
+  <section class="lead-section">
+    <div class="photo">
+      {leaders.length > 0
+        ? leaders.map((l) => <Image src={l.photo} alt={`${l.name}, ${l.role}`} widths={[400, 800]} sizes="(max-width: 60rem) 50vw, 27vw" />)
+        : <Image src={europe} alt="Europe and North Africa from orbit, joined by commercial routes" widths={[800, 1600]} sizes="(max-width: 60rem) 100vw, 55vw" />}
+    </div>
+    <div class="text" data-reveal>
+      <h2>Leadership with Purpose.</h2>
+      <p class="lead">Meet the people responsible for our direction, our standards and the way we treat customers.</p>
+      <a class="btn" href="/leadership">Meet Our Leadership Team<Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="news section">
+    <div class="wrap">
+      <div class="intro" data-reveal><h2>Inside Paratus.</h2><a class="link" href="/press"><span>View All News</span><Icon name="arrow" /></a></div>
+      <div class="grid">
+        <article class="featured" data-reveal>
+          <Image src={lead.data.image} alt="" widths={[800, 1600]} sizes="(max-width: 60rem) 100vw, 60vw" />
+          <div class="dark"><ArticleMeta category={lead.data.category} date={lead.data.date} sample={lead.data.sample} /><h3><a href={`/press/${lead.id}`}>{lead.data.title}</a></h3><p>{lead.data.summary}</p></div>
+        </article>
+        {others.map((p) => <div data-reveal><ArticleCard post={p} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+<style>
+  .hero { position: relative; overflow: hidden; min-height: min(100svh, 66rem); display: grid; align-items: center; padding: var(--header) 0 0; background: radial-gradient(60% 75% at 72% 52%, rgb(121 11 27 / 0.62), rgb(121 11 27 / 0.16) 58%, transparent 80%), linear-gradient(115deg, #111 40%, #2a0910 100%); }
+  .hero :global(.globe) { left: 40%; right: -3%; top: calc(var(--header) * 0.6); }
+  .hero :global(.globe button) { right: calc(var(--gutter) + 5%); }
+  .hero .wrap { position: relative; pointer-events: none; }
+  .copy { width: min(47%, 42rem); padding-block: 3rem; }
+  .copy a { pointer-events: auto; }
+  .kicker { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.17em; color: #fff; }
+  .hero h1 { font-size: var(--t-hero); margin: 1.4rem 0 1.7rem; line-height: 0.98; }
+  .hero em { font-style: normal; color: var(--red-lit); }
+  .copy .lead { max-width: 33rem; margin-bottom: 2.5rem; }
+
+  .who .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem clamp(2rem, 8vw, 9rem); }
+  .who p + p { margin: 1.4rem 0 1.6rem; color: var(--graphite); }
+
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: clamp(2.5rem, 4.5vw, 4.5rem); }
+  .services ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .services li { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 3.5rem; padding: clamp(1.5rem, 2.1vw, 2.25rem); min-height: 21rem; background: #fff; transition: color 0.45s; }
+  .services li::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(150deg, var(--black) 30%, var(--burgundy) 130%); clip-path: inset(100% 0 0); transition: clip-path 0.6s var(--ease); }
+  .services li > :global(svg) { color: var(--red); transition: color 0.45s; }
+  .services li p { margin: 0.8rem 0 1rem; color: var(--graphite); transition: color 0.45s; }
+  .services li .link { transition: color 0.45s; }
+  .services li .link::after { content: ''; position: absolute; inset: 0; }
+  .services .wide { grid-column: span 2; background: linear-gradient(140deg, var(--red) 20%, var(--burgundy) 115%); color: #fff; }
+  .services .wide h3 { font-size: var(--t-2); }
+  .services .wide p { max-width: 28rem; font-size: 1.15rem; }
+  .services .wide > :global(svg), .services .wide p, .services .wide .link { color: #fff; }
+  .services li:is(:hover, :focus-within) { color: #fff; }
+  .services li:is(:hover, :focus-within)::before { clip-path: inset(0); }
+  .services li:is(:hover, :focus-within) :is(p, .link), .services li:is(:hover, :focus-within) > :global(svg) { color: #fff; }
+
+  .why { display: grid; grid-template-columns: 2fr 3fr; }
+  .why .red { background: linear-gradient(165deg, var(--red), var(--burgundy)); color: #fff; padding: var(--section) clamp(1.5rem, 4vw, 4rem) var(--section) max(var(--gutter), calc((100vw - 96rem) / 2 + var(--gutter))); }
+  .why h2 { position: sticky; top: calc(var(--header) + 3rem); max-width: 9ch; }
+  .why dl { padding: calc(var(--section) - 2rem) var(--gutter) calc(var(--section) - 2rem) clamp(1.5rem, 6vw, 7rem); }
+  .why dl > div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0.5rem 2.5rem; padding: 1.9rem 0; max-width: 58rem; border-bottom: 1px solid var(--line-dark); }
+  .why dl > div:last-child { border: 0; }
+  .why dt { font-size: var(--t-3); line-height: 1.15; }
+  .why dd { color: var(--on-dark); }
+
+  .tech { background: radial-gradient(70% 90% at 85% 50%, rgb(121 11 27 / 0.5), transparent 70%), #111; border-top: 1px solid var(--line-dark); }
+  .tech .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem clamp(2rem, 6vw, 7rem); align-items: center; }
+  .tech h2 { font-size: clamp(2.5rem, 4vw, 4.2rem); }
+  .tech p { margin-top: 1.5rem; }
+  .tech .link { margin-top: 1.5rem; }
+
+  .lead-section { display: grid; grid-template-columns: 1.2fr 1fr; background: var(--mist); }
+  .photo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--red); }
+  .photo img { width: 100%; aspect-ratio: 1 / 1.02; object-fit: cover; object-position: 50% 12%; } .photo img:only-child { grid-column: 1 / -1; height: 100%; }
+  .photo img:not(:only-child) { filter: grayscale(1) contrast(1.05); transition: filter 0.7s; } .photo img:hover { filter: none; }
+  .lead-section .text { align-self: center; padding: clamp(3.5rem, 7vw, 7rem) var(--gutter) clamp(3.5rem, 7vw, 7rem) clamp(1.5rem, 6vw, 6.5rem); }
+  .lead-section p { margin: 1.6rem 0 2.2rem; color: var(--graphite); max-width: 32rem; }
+
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem clamp(1.5rem, 3vw, 3rem); }
+  .featured { position: relative; grid-row: span 2; display: flex; background: var(--black); overflow: hidden; min-height: 32rem; }
+  .featured img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.3s var(--ease); }
+  .featured:hover img { transform: scale(1.03); }
+  .featured > div { position: relative; align-self: end; width: 100%; padding: 10rem clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3vw, 3rem); background: linear-gradient(0deg, rgb(17 17 17 / 0.95) 25%, transparent); }
+  .featured h3 { font-size: var(--t-2); margin: 0.9rem 0; max-width: 18ch; }
+  .featured h3 a { text-decoration: none; }
+  .featured h3 a::after { content: ''; position: absolute; inset: 0; }
+  .featured p { max-width: 38rem; }
+
+  @media (max-width: 75rem) { .services ul { grid-template-columns: repeat(2, 1fr); } .services li { min-height: 18rem; } .services li:last-child { grid-column: span 2; } }
+  @media (max-width: 60rem) {
+    .hero { display: block; min-height: 0; padding-top: var(--header); }
+    .copy { width: 100%; padding-block: 1.25rem 4rem; }
+    .hero :global(.globe) { position: relative; inset: auto; height: min(100vw, 42rem); margin: 0 -8vw; }
+    .hero :global(.globe button) { right: calc(8vw + var(--gutter)); bottom: 0; }
+    .who .wrap, .why, .tech .wrap, .lead-section, .grid { grid-template-columns: minmax(0, 1fr); }
+    .why .red { padding-block: 4rem; } .why h2 { position: static; }
+    .why dl { padding: 2rem var(--gutter) 3rem; }
+    .lead-section .text { padding-left: var(--gutter); }
+  }
+  @media (max-width: 40rem) {
+    .services ul { grid-template-columns: 1fr; } .services :is(.wide, li:last-child) { grid-column: auto; } .services li { min-height: 0; gap: 2rem; }
+    .why dl > div { grid-template-columns: 1fr; padding: 1.4rem 0; }
+    .copy .btn { width: 100%; }
+  }
+</style>

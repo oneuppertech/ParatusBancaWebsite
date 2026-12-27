@@ -1,0 +1,63 @@
+---
+import Logo from './Logo.astro';
+import { nav } from '../data/company';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`)) ? (path === href ? 'page' : 'true') : undefined;
+---
+<header class="dark" data-header>
+  <div class="bar">
+    <a class="home" href="/" aria-label="Paratus Banca Ltd, home"><Logo /></a>
+    <nav aria-label="Primary" id="menu">
+      <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
+      <a class="btn touch in-menu" href="/contact#enquiry">Get in Touch</a>
+    </nav>
+    <a class="btn touch" href="/contact#enquiry">Get in Touch</a>
+    <button type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+  </div>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const button = header.querySelector('button')!;
+  const outside = document.querySelectorAll<HTMLElement>('main, footer');
+  const onScroll = () => header.classList.toggle('solid', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  function toggle(open: boolean) {
+    button.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    outside.forEach((el) => { el.inert = open; });
+  }
+  button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
+  header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => toggle(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('open')) { toggle(false); button.focus(); } });
+  matchMedia('(min-width: 68rem)').addEventListener('change', (e) => { if (e.matches) toggle(false); });
+</script>
+<style>
+  header { position: fixed; inset: 0 0 auto; z-index: 50; background: transparent; border-bottom: 1px solid transparent; transition: background 0.4s, border-color 0.4s; }
+  header.solid { background: rgb(17 17 17 / 0.96); border-color: var(--line-dark); }
+  .bar { display: flex; align-items: center; gap: 2.5rem; height: var(--header); max-width: 96rem; margin: auto; padding-inline: var(--gutter); }
+  .home { text-decoration: none; margin-right: auto; position: relative; z-index: 2; }
+  ul { display: flex; gap: clamp(1.3rem, 2.3vw, 2.4rem); }
+  nav a:not(.btn) { position: relative; display: block; padding: 0.7rem 0; text-decoration: none; font-size: 0.98rem; font-weight: 500; white-space: nowrap; color: rgb(255 255 255 / 0.84); transition: color 0.25s; }
+  nav a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.35rem; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+  nav a:hover, nav a[aria-current] { color: #fff; }
+  nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
+  .touch { min-height: 2.9rem; padding: 0.6rem 1.35rem; font-size: 0.98rem; white-space: nowrap; }
+  .in-menu, button { display: none; }
+  @media (max-width: 67.99rem) {
+    .bar { gap: 1rem; }
+    button { display: grid; place-content: center; gap: 7px; width: 2.9rem; height: 2.9rem; margin-right: -0.6rem; padding: 0; background: none; border: 0; position: relative; z-index: 2; cursor: pointer; }
+    button i { width: 1.6rem; height: 1.5px; background: #fff; transition: transform 0.35s var(--ease); }
+    .open button i:first-of-type { transform: translateY(4.2px) rotate(45deg); }
+    .open button i:last-of-type { transform: translateY(-4.2px) rotate(-45deg); }
+    nav { position: fixed; inset: 0; height: 100dvh; padding: calc(var(--header) + 1.5rem) var(--gutter) 2rem; background: linear-gradient(160deg, #111 45%, var(--burgundy) 150%); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; }
+    .open nav { visibility: visible; opacity: 1; }
+    ul { flex-direction: column; gap: 0; }
+    li { border-bottom: 1px solid var(--line-dark); }
+    nav a:not(.btn) { font: 500 2rem/1.1 var(--serif); padding: 1rem 0; }
+    nav a:not(.btn)::after { bottom: -1px; }
+    .in-menu { display: inline-flex; min-height: 3.5rem; }
+  }
+  @media (max-width: 30rem) { .bar > .touch { display: none; } }
+</style>

@@ -1,0 +1,55 @@
+---
+/* The static render shows first, and stays if WebGL is missing or fails. The live scene fades in over it. */
+---
+<div class="globe" data-globe>
+  <div class="stage" role="img" aria-label="A rotating globe with red connection points and arrows travelling between continents, representing the movement of capital and commercial relationships">
+    <img src="/globe/fallback.webp" alt="" width="1200" height="1200" fetchpriority="high" />
+    <canvas></canvas>
+  </div>
+  <button type="button" class="on-dark" aria-pressed="false" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path class="pause" d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="1.800"/><path class="play" d="M3.500 1.500l8 5.500-8 5.500z" fill="currentColor"/></svg><span>Pause animation</span></button>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-globe]')!;
+  const canvas = root.querySelector('canvas')!;
+  const button = root.querySelector('button')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  type Globe = Awaited<ReturnType<typeof import('../scripts/globe').createGlobe>>;
+  let globe: Globe | undefined;
+
+  function showStatic() {
+    root.classList.remove('live');
+    button.hidden = true;
+    globe?.destroy();
+    globe = undefined;
+  }
+  async function start() {
+    // Reduced motion keeps the static render: no download, no animation.
+    if (reduced.matches || !('WebGL2RenderingContext' in window)) return;
+    try {
+      const { createGlobe } = await import('../scripts/globe');
+      globe = await createGlobe(canvas, { onReady: () => root.classList.add('live') });
+      button.hidden = false;
+    } catch { showStatic(); }
+  }
+  canvas.addEventListener('webglcontextlost', () => { if (globe) showStatic(); });
+  reduced.addEventListener('change', () => { if (reduced.matches) showStatic(); });
+  button.addEventListener('click', () => {
+    const paused = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(paused));
+    globe?.setPaused(paused);
+  });
+  'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 800 }) : setTimeout(start, 200);
+</script>
+<style>
+  .globe, .stage { position: absolute; inset: 0; }
+  img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 1.2s; }
+  canvas { opacity: 0; touch-action: pan-y; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .live canvas { opacity: 1; }
+  .live img { opacity: 0; }
+  button { position: absolute; right: var(--gutter); bottom: 1.75rem; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0; background: none; border: 0; color: rgb(255 255 255 / 0.72); font-size: 0.9rem; cursor: pointer; }
+  button[hidden] { display: none; }
+  button:hover { color: #fff; }
+  .play, [aria-pressed='true'] .pause { display: none; }
+  [aria-pressed='true'] .play { display: inline; }
+</style>

@@ -1,0 +1,23 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { company } from '../data/company';
+---
+<Legal title="Privacy Policy" description="How Paratus Banca Ltd handles personal information submitted through this website.">
+  <p class="lead">This policy explains how {company.name} handles personal information collected through this website.</p>
+  <h2>What we collect</h2>
+  <p>When you send an enquiry, we receive your name, email address, telephone number, enquiry category, subject and message. Our server also processes your IP address briefly to limit abuse of the form.</p>
+  <h2>How we use it</h2>
+  <p>We use these details to respond to you, keep a record of the correspondence and protect the website. We rely on your consent when you submit the form.</p>
+  <h2>Applications and the Partner Portal</h2>
+  <p>Applying for a service requires further information, including KYC documents. The privacy information given to you during that process applies to it.</p>
+  <h2>Who receives it</h2>
+  <p>Enquiries are delivered by email, so our email and hosting providers process them for us. We may also disclose information where the law requires it. We do not sell it.</p>
+  <h2>How long we keep it</h2>
+  <p>We keep enquiries only for as long as we need them to respond, to maintain appropriate business records or to meet a legal obligation.</p>
+  <h2>Cookies</h2>
+  <p>This website does not set advertising or analytics cookies.</p>
+  <h2>Your rights</h2>
+  <p>Under the Nigeria Data Protection Act 2023, you may ask to access, correct or delete your personal information, object to its use or withdraw consent. You may also complain to the Nigeria Data Protection Commission.</p>
+  <h2>Contact</h2>
+  <p>To exercise a right or ask a question, email <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+</Legal>

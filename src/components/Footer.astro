@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import { company, nav } from '../data/company';
+import { services } from '../data/services';
+---
+<footer class="dark">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><Logo /><p>{company.statement}</p></div>
+      <nav aria-label="Quick links"><h2>Quick links</h2><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href={company.portal} rel="noopener">Partner Portal</a></li></ul></nav>
+      <nav aria-label="Services"><h2>Services</h2><ul>{services.map((s) => <li><a href={`/services#${s.id}`}>{s.title}</a></li>)}</ul></nav>
+      <div><h2>Contact</h2>
+        <address>
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+          <a href={company.phoneHref}>{company.phone}</a>
+          {company.street && <span>{company.street}</span>}
+          <span>{company.city}</span>
+        </address>
+        {company.social.length > 0 && <ul class="social">{company.social.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul>}
+      </div>
+    </div>
+    <div class="base">
+      <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
+      <ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms and Conditions</a></li></ul>
+    </div>
+    <p class="legal">All services are subject to eligibility, verification, assessment and agreed terms. Nothing on this website is an offer of finance or a guarantee of approval.</p>
+  </div>
+</footer>
+<style>
+  footer { padding: clamp(4rem, 7vw, 6.5rem) 0 2.5rem; font-size: 1rem; border-top: 3px solid var(--red); }
+  .top { display: grid; grid-template-columns: 1.7fr 0.8fr 1.2fr 1.1fr; gap: 3rem clamp(2rem, 4vw, 4.5rem); padding-bottom: clamp(3rem, 5vw, 5rem); }
+  .brand p { max-width: 24rem; margin-top: 1.5rem; }
+  .brand p + p { margin-top: 0.75rem; }
+  h2 { font: 600 1rem/1.4 var(--sans); letter-spacing: 0; margin-bottom: 1rem; }
+  a, address { color: var(--on-dark); text-decoration: none; font-style: normal; }
+  li a, address > * { display: block; padding: 0.3rem 0; width: fit-content; overflow-wrap: anywhere; }
+  a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 0.35em; }
+  .social { margin-top: 1.25rem; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-top: 1.75rem; border-top: 1px solid var(--line-dark); }
+  .base ul { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+  .base p { padding: 0.3rem 0; }
+  .legal { margin-top: 1rem; max-width: 60rem; font-size: 0.9rem; }
+  @media (max-width: 64rem) { .top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 36rem) { .top { grid-template-columns: 1fr; gap: 2.25rem; } }
+</style>

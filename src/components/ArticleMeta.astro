@@ -1,0 +1,6 @@
+---
+interface Props { category: string; date?: Date; sample: boolean }
+const { category, date, sample } = Astro.props;
+---
+<p class="meta"><span>{category}</span>{date ? <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time> : <span>Date to be confirmed</span>}{sample && <span class="sample">Sample</span>}</p>
+<style>.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; font-size: 0.95rem; color: var(--graphite); } .meta > :first-child { font-weight: 600; color: var(--red); } :global(.dark) .meta, :global(.dark) .meta > :first-child { color: #fff; }</style>

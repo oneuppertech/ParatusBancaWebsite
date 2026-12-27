@@ -1,0 +1,57 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ArticleMeta from '../../components/ArticleMeta.astro';
+import { company } from '../../data/company';
+import { sortPosts } from '../../lib/press';
+export async function getStaticPaths() {
+  const posts = sortPosts(await getCollection('press'));
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post, related: posts.filter((p) => p.id !== post.id).sort((a, b) => Number(b.data.category === post.data.category) - Number(a.data.category === post.data.category)).slice(0, 3) },
+  }));
+}
+const { post, related } = Astro.props;
+const { title, summary, image, imageAlt, category, date, sample } = post.data;
+const { Content } = await render(post);
+const og = await getImage({ src: image, width: 1200, height: 630, format: 'jpg' });
+const url = encodeURIComponent(new URL(`/press/${post.id}`, Astro.site).href);
+const t = encodeURIComponent(title);
+const share = [['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${url}`], ['X', `https://twitter.com/intent/tweet?url=${url}&text=${t}`], ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${url}`], ['WhatsApp', `https://wa.me/?text=${t}%20${url}`]];
+const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title, description: summary, datePublished: date?.toISOString(), publisher: { '@type': 'Organization', name: company.name } };
+---
+<Base {title} description={summary} image={og.src} type="article" noindex={sample}>
+  {!sample && <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+  <article>
+    <header class="dark"><div class="wrap"><a class="link" href="/press"><span>All news</span></a><ArticleMeta {category} {date} {sample} /><h1>{title}</h1><p class="lead">{summary}</p></div></header>
+    <div class="wrap pic"><Image src={image} alt={imageAlt} widths={[800, 1600]} sizes="90vw" loading="eager" /></div>
+    <div class="wrap body">
+      <aside><h2>Share</h2><ul>{share.map(([n, h]) => <li><a href={h} target="_blank" rel="noopener noreferrer">{n}</a></li>)}<li><button type="button" data-copy>Copy link</button></li></ul><span class="sr" role="status"></span></aside>
+      <div>{sample && <p class="draft"><strong>Sample article.</strong> This draft is awaiting approval by the company.</p>}<div class="prose"><Content /></div>
+        <p class="contact"><strong>Media enquiries</strong><br /><a href={`mailto:${company.email}?subject=Media%20enquiry`}>{company.email}</a></p></div>
+    </div>
+  </article>
+  <section class="section mist"><div class="wrap"><h2 class="rt">Related articles</h2><div class="rel">{related.map((p) => <ArticleCard post={p} />)}</div></div></section>
+</Base>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const status = document.querySelector('aside [role=status]')!;
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); button.textContent = 'Link copied'; } catch { button.textContent = 'Copy failed'; }
+    status.textContent = button.textContent;
+    setTimeout(() => { button.textContent = 'Copy link'; }, 2500);
+  });
+</script>
+<style>
+  header { padding: calc(var(--header) + clamp(3rem, 6vw, 6rem)) 0 clamp(8rem, 16vw, 15rem); background: linear-gradient(150deg, #111 50%, var(--burgundy) 150%); }
+  header h1 { max-width: 18ch; margin: 1.1rem 0 1.4rem; } header .lead { max-width: 44rem; } header .link { margin-bottom: 2.5rem; }
+  .pic { margin-top: calc(clamp(5rem, 12vw, 11rem) * -1); } .pic img { width: 100%; aspect-ratio: 21 / 10; object-fit: cover; }
+  .body { display: grid; grid-template-columns: 1fr 3fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 6vw, 6rem) var(--section); }
+  aside h2 { font: 600 1rem/1.4 var(--sans); letter-spacing: 0; margin-bottom: 0.6rem; } aside a, aside button { display: block; padding: 0.4rem 0; background: none; border: 0; text-decoration: none; cursor: pointer; } aside :is(a, button):hover { color: var(--red); }
+  .draft { max-width: 42rem; background: var(--mist); padding: 1rem 1.4rem; margin-bottom: 2rem; }
+  .contact { max-width: 42rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); } .contact a { color: var(--red); }
+  .rt { font-size: var(--t-2); margin-bottom: 2.5rem; } .rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 3rem); }
+  @media (max-width: 56rem) { .body, .rel { grid-template-columns: minmax(0, 1fr); } aside ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; } .pic img { aspect-ratio: 3/2; } }
+</style>

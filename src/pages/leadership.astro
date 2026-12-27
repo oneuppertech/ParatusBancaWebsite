@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { leaders } from '../data/leadership';
+import europe from '../assets/stills/europe.webp';
+const principles = [
+  ['Judgement before speed', 'A quick decision is only useful when it is also a sound one. We take the time to verify and assess.'],
+  ['Accountability', 'Each commitment has an owner. When something changes, the customer hears it from us.'],
+  ['Candour', 'We are direct about costs, limits and the role of third parties, even when it loses us the business.'],
+];
+---
+<Base title="Leadership Team" description="The leadership of Paratus Banca Ltd, and the principles that guide how the company is managed.">
+  <PageHero image={europe} lead="The judgement, accountability and candour that guide how the company is run.">The People Behind Paratus.</PageHero>
+  <section class="section"><div class="wrap">
+    <h2 class="t" data-reveal>Executive management</h2>
+    {leaders.length > 0 ? (
+      <ul class="people">{leaders.map((l) => (
+        <li data-reveal><div class="photo"><Image src={l.photo} alt={`Portrait of ${l.name}`} widths={[480, 960]} sizes="(max-width: 40rem) 100vw, 33vw" /></div>
+          <h3>{l.name}</h3><p class="role">{l.role}</p>{l.summary && <p>{l.summary}</p>}
+          {l.bio.length > 0 && <details class="acc"><summary>Read biography<span class="sr"> of {l.name}</span></summary><div>{l.bio.map((p) => <p>{p}</p>)}</div></details>}</li>
+      ))}</ul>
+    ) : (
+      <div class="pending" data-reveal><p class="serif">Profiles of our executive team will be published here.</p><p>For a leadership or governance enquiry in the meantime, <a href="/contact#enquiry">contact the company</a>.</p></div>
+    )}
+  </div></section>
+  <section class="dark section ph"><div class="wrap">
+    <h2 data-reveal>Our leadership philosophy</h2>
+    <dl>{principles.map(([t, d]) => <div data-reveal><dt class="serif">{t}</dt><dd>{d}</dd></div>)}</dl>
+  </div></section>
+  <Cta title="Speak with our team." text="For partnership, governance and corporate enquiries, start with a message. It will be directed to the right person." />
+</Base>
+<style>
+  .t { font-size: var(--t-2); margin-bottom: 3rem; }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 4rem clamp(1.5rem, 3vw, 3rem); }
+  .photo { aspect-ratio: 4 / 5; overflow: hidden; border-bottom: 3px solid var(--red); margin-bottom: 1.4rem; background: var(--mist); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: grayscale(1) contrast(1.05); transition: filter 0.7s; }
+  li:hover .photo img { filter: none; }
+  .role { color: var(--red); font-weight: 600; margin: 0.3rem 0 0.9rem; }
+  .people .acc { margin-top: 1.2rem; }
+  .people .acc p + p { margin-top: 0.8rem; }
+  .pending { border-top: 3px solid var(--red); padding-top: 2.5rem; display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem 4rem; align-items: end; }
+  .pending .serif { font-size: var(--t-1); line-height: 1.06; max-width: 15ch; }
+  .pending a { color: var(--red); }
+  .ph { background: linear-gradient(130deg, #111 45%, var(--burgundy) 135%); }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 6rem); }
+  dl > div { border-top: 1px solid rgb(255 255 255 / 0.35); padding-top: 1.5rem; }
+  dt { font-size: var(--t-3); margin-bottom: 0.8rem; } dd { color: var(--on-dark); }
+  @media (max-width: 56rem) { dl, .pending { grid-template-columns: 1fr; } }
+</style>

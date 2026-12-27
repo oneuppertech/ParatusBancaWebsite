@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ArticleMeta from '../../components/ArticleMeta.astro';
+import { categories } from '../../content.config';
+import { company } from '../../data/company';
+import { sortPosts } from '../../lib/press';
+const posts = sortPosts(await getCollection('press'));
+const lead = posts.find((p) => p.data.featured) ?? posts[0];
+const hasSamples = posts.some((p) => p.data.sample);
+---
+<Base title="Press" description="Announcements, awards, milestones and publications from Paratus Banca Ltd.">
+  <section class="mast dark"><div class="wrap">
+    <h1>News. Insights. Milestones.</h1>
+    <article>
+      <Image src={lead.data.image} alt="" widths={[800, 1600]} sizes="(max-width: 60rem) 100vw, 60vw" loading="eager" />
+      <div><ArticleMeta category={lead.data.category} date={lead.data.date} sample={lead.data.sample} /><h2><a href={`/press/${lead.id}`}>{lead.data.title}</a></h2><p class="lead">{lead.data.summary}</p></div>
+    </article>
+  </div></section>
+  <section class="section"><div class="wrap">
+    {hasSamples && <p class="notice"><strong>Articles marked "Sample" are drafts.</strong> They show the newsroom's format and are awaiting approval by the company.</p>}
+    <form class="tools" role="search">
+      <div class="filters" role="group" aria-label="Filter by category">{['All', ...categories].map((c, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={i ? c : ''}>{c}</button>)}</div>
+      <div class="search"><label class="sr" for="q">Search articles</label><input id="q" name="q" type="search" placeholder="Search articles" autocomplete="off" /></div>
+    </form>
+    <p class="count sr" role="status"></p>
+    <ul class="list">{posts.map((p) => <li data-category={p.data.category} data-text={`${p.data.title} ${p.data.summary} ${p.body ?? ''}`.toLowerCase()}><ArticleCard post={p} heading="h2" /></li>)}</ul>
+    <div class="none" hidden><p class="serif">No articles match.</p><button type="button" class="link"><span>Clear search and filters</span></button></div>
+  </div></section>
+  <section class="media mist"><div class="wrap"><h2>Media enquiries</h2><p class="lead">For interviews, statements and approved company information, contact our team.</p><p><a class="serif" href={`mailto:${company.email}?subject=Media%20enquiry`}>{company.email}</a><a class="link" href="/contact?category=press#enquiry"><span>Use the enquiry form</span></a></p></div></section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.tools')!;
+  const input = form.querySelector('input')!;
+  const buttons = [...form.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = [...document.querySelectorAll<HTMLElement>('.list > li')];
+  const none = document.querySelector<HTMLElement>('.none')!;
+  const count = document.querySelector('.count')!;
+  const params = new URLSearchParams(location.search);
+  let category = buttons.some((b) => b.dataset.filter === params.get('category')) ? params.get('category')! : '';
+  input.value = params.get('q') ?? '';
+  function apply(announce = true) {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) {
+      const match = (!category || li.dataset.category === category) && words.every((w) => li.dataset.text!.includes(w));
+      li.hidden = !match;
+      if (match) shown++;
+    }
+    none.hidden = shown > 0;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === category)));
+    if (announce) count.textContent = `${shown} ${shown === 1 ? 'article' : 'articles'} shown`;
+    const next = new URLSearchParams();
+    if (category) next.set('category', category);
+    if (words.length) next.set('q', input.value.trim());
+    history.replaceState(null, '', `${location.pathname}${next.size ? `?${next}` : ''}`);
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => { category = b.dataset.filter!; apply(); }));
+  input.addEventListener('input', () => apply());
+  form.addEventListener('submit', (e) => e.preventDefault());
+  none.querySelector('button')!.addEventListener('click', () => { category = ''; input.value = ''; apply(); input.focus(); });
+  apply(false);
+</script>
+<style>
+  .mast { padding: calc(var(--header) + clamp(3rem, 6vw, 6rem)) 0 clamp(3rem, 6vw, 6rem); background: linear-gradient(160deg, #111 50%, var(--burgundy) 150%); }
+  .mast h1 { font-size: var(--t-hero); padding-bottom: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid rgb(255 255 255 / 0.35); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .mast article { position: relative; display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem clamp(2rem, 4vw, 4.5rem); align-items: end; }
+  .mast img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .mast h2 { font-size: clamp(2.3rem, 3.7vw, 3.9rem); margin: 1.2rem 0; } .mast h2 a { text-decoration: none; } .mast h2 a::after { content: ''; position: absolute; inset: 0; } .mast article:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--red); text-underline-offset: 0.12em; }
+  .notice { background: var(--mist); padding: 1.1rem 1.5rem; margin-bottom: 2.5rem; }
+  .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 2rem; padding-bottom: 1.75rem; margin-bottom: 3rem; border-bottom: 1px solid var(--line); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filters button { min-height: 2.75rem; padding: 0.5rem 1rem; background: none; border: 1px solid var(--line); cursor: pointer; font-size: 0.96rem; transition: border-color 0.2s, background 0.2s, color 0.2s; }
+  .filters button:hover { border-color: var(--red); } .filters [aria-pressed='true'] { background: var(--red); border-color: var(--red); color: #fff; }
+  .search { flex: 0 1 19rem; } .search input { width: 100%; min-height: 2.9rem; padding: 0.5rem 0.2rem; border: 0; border-bottom: 1px solid var(--graphite); border-radius: 0; background: none; } .search input::placeholder { color: #6a6262; }
+  .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem clamp(1.5rem, 3vw, 3rem); } .list li[hidden], .none[hidden] { display: none; }
+  .none { padding: 3rem 0; } .none .serif { font-size: var(--t-2); } .none button { background: none; border: 0; cursor: pointer; padding-inline: 0; }
+  .media { padding: clamp(3.5rem, 6vw, 6rem) 0; } .media .wrap { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 1.5rem 3rem; align-items: start; } .media h2 { font-size: var(--t-2); } .media .serif { display: block; font-size: clamp(1.4rem, 2vw, 1.9rem); text-decoration: none; overflow-wrap: anywhere; } .media .serif:hover { color: var(--red); }
+  @media (max-width: 60rem) { .mast article, .media .wrap { grid-template-columns: minmax(0, 1fr); } .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { .list { grid-template-columns: minmax(0, 1fr); } .search { flex: 1 1 100%; } }
+</style>
