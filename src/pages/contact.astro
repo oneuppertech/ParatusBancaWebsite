@@ -1,4 +1,5 @@
 ---
+import '../styles/form.css';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -26,7 +27,7 @@ const routes = [
       <h3>What is it about?</h3>
       <ul>{routes.map(([id, t, d]) => <li><button type="button" data-category={id}><strong>{t}</strong><span>{d}</span><Icon name="arrow" size={18} /></button></li>)}</ul>
     </div>
-    <form novalidate data-email={company.email}>
+    <form class="form" novalidate data-email={company.email}>
       <h2>Send an enquiry</h2>
       <noscript><p class="status bad">This form needs JavaScript. Please email {company.email} instead.</p></noscript>
       <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="100" /></div>
@@ -44,12 +45,13 @@ const routes = [
 </Base>
 <script>
   import { validate } from '../lib/enquiry';
-  const form = document.querySelector('form')!;
-  const status = form.querySelector<HTMLElement>('.status[role]')!;
-  const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
-  const field = (n: string) => form.querySelector<HTMLInputElement>(`#${n}`);
-  const started = performance.now();
-
+  import { setupForm } from '../scripts/form';
+  const form = document.querySelector<HTMLFormElement>('.form')!;
+  const { setError, field } = setupForm(form, {
+    validate,
+    names: ['name', 'email', 'phone', 'category', 'subject', 'message', 'consent'],
+    success: 'Thank you. Your enquiry has been sent, and our team will reply by email or telephone.',
+  });
   const query = new URLSearchParams(location.search);
   const select = form.querySelector('select')!;
   if ([...select.options].some((o) => o.value === query.get('category'))) select.value = query.get('category')!;
@@ -60,52 +62,6 @@ const routes = [
     form.scrollIntoView({ block: 'start' });
     field('name')!.focus({ preventScroll: true });
   }));
-
-  function setError(name: string, text = '') {
-    const input = field(name);
-    if (!input) return;
-    const box = input.closest('.f')!;
-    let note = box.querySelector<HTMLElement>('.error');
-    if (!text) { note?.remove(); input.removeAttribute('aria-invalid'); describe(input, name, false); return; }
-    if (!note) { note = document.createElement('p'); note.className = 'error'; note.id = `${name}-error`; box.append(note); }
-    note.textContent = text;
-    input.setAttribute('aria-invalid', 'true');
-    describe(input, name, true);
-  }
-  function describe(input: HTMLElement, name: string, error: boolean) {
-    const ids = [name === 'message' && 'hint', error && `${name}-error`].filter(Boolean).join(' ');
-    ids ? input.setAttribute('aria-describedby', ids) : input.removeAttribute('aria-describedby');
-  }
-  const values = () => Object.fromEntries(new FormData(form)) as Record<string, unknown>;
-  const names = ['name', 'email', 'phone', 'category', 'subject', 'message', 'consent'];
-  function show(errors: Record<string, string>) {
-    names.forEach((n) => setError(n, errors[n]));
-    const first = names.find((n) => errors[n]);
-    if (first) field(first)!.focus();
-    return Boolean(first);
-  }
-  form.addEventListener('focusout', (e) => {
-    const input = e.target as HTMLInputElement;
-    if (names.includes(input.name) && (input.value && input.type !== 'checkbox' || input.hasAttribute('aria-invalid'))) setError(input.name, validate(values()).errors[input.name]);
-  });
-  function say(text: string, bad = false) { status.textContent = text; status.classList.toggle('bad', bad); }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    say('');
-    if (show(validate(values()).errors)) return;
-    submit.disabled = true;
-    say('Sending your enquiry…');
-    try {
-      const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values(), elapsed: Math.round(performance.now() - started) }) });
-      const result = await response.json().catch(() => ({}));
-      if (response.ok && result.ok) { form.reset(); say('Thank you. Your enquiry has been sent, and our team will reply by email or telephone.'); status.focus(); }
-      else if (result.errors) { say('Please correct the highlighted fields.', true); show(result.errors); }
-      else say(`${result.error ?? 'We could not send your message.'} Your text is still here. You can also email ${form.dataset.email}.`, true);
-    } catch {
-      say(`We could not reach the server. Check your connection and try again, or email ${form.dataset.email}.`, true);
-    } finally { submit.disabled = false; }
-  });
 </script>
 <style>
   .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 4rem clamp(2rem, 8vw, 9rem); align-items: start; }
@@ -118,19 +74,5 @@ const routes = [
   li strong { display: block; font-weight: 600; } li span { color: var(--graphite); }
   li :global(svg) { position: absolute; right: 0; top: 50%; margin-top: -9px; color: var(--red); transition: transform 0.4s var(--ease); }
   li button:hover strong { color: var(--red); } li button:hover :global(svg) { transform: translateX(-0.35rem); }
-  form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; background: var(--mist); border-top: 3px solid var(--red); padding: clamp(1.5rem, 4vw, 3.5rem); scroll-margin-top: calc(var(--header) + 1rem); }
-  form h2 { margin-bottom: 0.25rem; } form > * { grid-column: 1 / -1; } form > .half { grid-column: auto; }
-  .f > label { display: block; font-weight: 600; margin-bottom: 0.45rem; }
-  .f :is(input:not([type=checkbox]), select, textarea) { width: 100%; min-height: 3.3rem; padding: 0.8rem 1rem; background: #fff; border: 1px solid #8d8686; border-radius: 0; transition: border-color 0.2s; }
-  textarea { resize: vertical; display: block; }
-  .f :is(input, select, textarea):focus-visible { outline-offset: 0; border-color: var(--red); }
-  .f [aria-invalid] { border-color: var(--red); box-shadow: inset 3px 0 0 var(--red); }
-  .hint { font-size: 0.92rem; color: var(--graphite); margin-top: 0.45rem; }
-  form :global(.error) { color: var(--red-deep); font-weight: 550; font-size: 0.95rem; margin-top: 0.4rem; }
-  .check { display: grid; grid-template-columns: auto 1fr; gap: 0 0.85rem; } .check > label { font-weight: 400; margin: 0; } .check input { width: 1.3rem; height: 1.3rem; margin: 0.2rem 0 0; accent-color: var(--red); } .check :global(.error) { grid-column: 2; }
-  .trap { position: absolute; left: -9999px; }
-  .status { font-weight: 550; } .status:empty { display: none; } .status.bad { color: var(--red-deep); }
-  form .btn { justify-self: start; }
-  @media (max-width: 60rem) { .grid { grid-template-columns: minmax(0, 1fr); } form { order: -1; } }
-  @media (max-width: 36rem) { form { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); } form > .half { grid-column: 1 / -1; } form .btn { width: 100%; } }
+  @media (max-width: 60rem) { .grid { grid-template-columns: minmax(0, 1fr); } .form { order: -1; } }
 </style>

@@ -56,9 +56,19 @@ test('spam is dropped silently', async () => {
   assert.equal(mail.length, 0);
 });
 test('unconfigured mail is reported, never faked as success', async () => assert.equal((await post(good, 4412)).status, 503));
+test('loan applications need bureau consent, then arrive with it recorded', async () => {
+  const loan = { ...good, form: 'loan', type: 'asset-finance', applicant: 'business', amount: '2,500,000', months: '12', purpose: 'Delivery van for the shop' };
+  const refused = await post(loan);
+  assert.equal(refused.status, 422);
+  assert.ok((await refused.json()).errors.bureau);
+  assert.equal((await post({ ...loan, bureau: 'yes' })).status, 200);
+  assert.match(mail[0], /Subject: \[Loan Application\] Asset finance, NGN 2,500,000/);
+  assert.match(mail[0], /consent given/);
+  mail.length = 0;
+});
 test('delivers, then limits repeat senders', async () => {
-  for (let i = 0; i < 5; i++) assert.equal((await post(good)).status, 200);
-  assert.equal(mail.length, 5);
+  for (let i = 0; i < 4; i++) assert.equal((await post(good)).status, 200);
+  assert.equal(mail.length, 4);
   assert.match(mail[0], /Subject: \[Service Enquiry\] Facility/);
   assert.match(mail[0], /Reply-To: Ada Obi <ada@example.com>/);
   assert.equal((await post(good)).status, 429);

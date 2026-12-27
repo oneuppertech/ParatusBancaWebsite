@@ -1,13 +1,14 @@
 ---
 import Logo from './Logo.astro';
-import { company, nav, policies, statusLine } from '../data/company';
+import LenderStatus from './LenderStatus.astro';
+import { company, nav, policies, applyLink } from '../data/company';
 import { services } from '../data/services';
 ---
 <footer class="dark">
   <div class="wrap">
     <div class="top">
-      <div class="brand"><Logo /><p>{company.statement}</p><p class="status">{statusLine}.</p></div>
-      <nav aria-label="Quick links"><h2>Quick links</h2><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href={company.portal} rel="noopener">Partner Portal</a></li></ul></nav>
+      <div class="brand"><Logo /><p>{company.statement}</p><div class="status"><LenderStatus /></div></div>
+      <nav aria-label="Quick links"><h2>Quick links</h2><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/founder">Our Founder</a></li><li><a href={applyLink.href}>{applyLink.label}</a></li><li><a href={company.portal} rel="noopener">Partner Portal</a></li></ul></nav>
       <nav aria-label="Services"><h2>Services</h2><ul>{services.map((s) => <li><a href={`/services#${s.id}`}>{s.title}</a></li>)}</ul></nav>
       <div><h2>Contact</h2>
         <address>
@@ -27,10 +28,10 @@ import { services } from '../data/services';
   </div>
 </footer>
 <style>
-  footer { padding: clamp(4rem, 7vw, 6.5rem) 0 2.5rem; font-size: 1rem; border-top: 3px solid var(--red); }
+  footer { padding: clamp(4rem, 7vw, 6.5rem) 0 5.5rem; font-size: 1rem; border-top: 3px solid var(--red); }
   .top { display: grid; grid-template-columns: 1.7fr 0.8fr 1.2fr 1.1fr; gap: 3rem clamp(2rem, 4vw, 4.5rem); padding-bottom: clamp(3rem, 5vw, 5rem); }
   .brand p { max-width: 24rem; margin-top: 1.5rem; }
-  .brand .status { color: #fff; font-weight: 550; margin-top: 1rem; }
+  .status { margin-top: 1.25rem; max-width: 24rem; }
   h2 { font: 600 1rem/1.4 var(--sans); letter-spacing: 0; margin-bottom: 1rem; }
   a, address { color: var(--on-dark); text-decoration: none; font-style: normal; }
   li a, address > * { display: block; padding: 0.3rem 0; width: fit-content; overflow-wrap: anywhere; }

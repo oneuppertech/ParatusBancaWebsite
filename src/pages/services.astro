@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
 import { services } from '../data/services';
+import { loanTypes } from '../lib/enquiry';
 import gulf from '../assets/stills/gulf-asia.webp';
 const steps = [
   ['Enquiry', 'You tell us the amount, the purpose and the period you have in mind.'],
@@ -20,7 +21,7 @@ const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
   <section class="process mist" id="how-we-lend"><div class="wrap">
     <h2 data-reveal>How we lend</h2>
     <ol>{steps.map(([t, d]) => <li data-reveal><h3>{t}</h3><p>{d}</p></li>)}</ol>
-    <p class="more"><a class="link" href="/responsible-lending"><span>Read our Responsible Lending policy</span><Icon name="arrow" /></a></p>
+    <p class="more"><a class="btn" href="/apply">Apply for a Loan<Icon name="arrow" /></a><a class="link" href="/responsible-lending"><span>Read our Responsible Lending policy</span><Icon name="arrow" /></a></p>
   </div></section>
   <div class="wrap layout">
     <nav aria-label="Services on this page"><ul>{services.map((s) => <li><a href={`#${s.id}`}><Icon name={s.icon} size={22} />{s.title}</a></li>)}</ul></nav>
@@ -36,7 +37,8 @@ const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
           <p class="note"><strong>Please note.</strong> {s.note}</p>
           <details class="acc"><summary>What you will need</summary><div><ul class="needs">{s.requirements.map((r) => <li>{r}</li>)}</ul></div></details>
           {s.faqs.map((f) => <details class="acc"><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}
-          <a class="btn" href={`/contact?category=${s.id === 'financial-technology' ? 'partnership' : 'service'}&subject=${encodeURIComponent(s.title)}#enquiry`}>Enquire about {s.title}<Icon name="arrow" /></a>
+          <div class="actions go">{Object.hasOwn(loanTypes, s.id) && <a class="btn" href={`/apply?type=${s.id}`}>Apply for a Loan<Icon name="arrow" /></a>}
+          <a class:list={["btn", { outline: Object.hasOwn(loanTypes, s.id) }]} href={`/contact?category=${s.id === 'financial-technology' ? 'partnership' : 'service'}&subject=${encodeURIComponent(s.title)}#enquiry`}>Enquire about {s.title}</a></div>
         </section>
       ))}
     </div>
@@ -70,7 +72,7 @@ const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
   .cols li, .needs li { position: relative; padding: 0.5rem 0 0.5rem 1.5rem; }
   .cols li::before, .needs li::before { content: ''; position: absolute; left: 0; top: 1.15rem; width: 0.75rem; height: 1.5px; background: var(--red); }
   .note { background: var(--mist); padding: 1.35rem 1.6rem; margin-bottom: 2.25rem; }
-  .service > .btn { margin-top: 2.5rem; }
+  .go { margin-top: 2.5rem; } .more { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
   @media (max-width: 64rem) { .process ol { grid-template-columns: 1fr 1fr; } .layout { grid-template-columns: minmax(0, 1fr); gap: 0; } nav { padding-top: 3rem; } nav ul { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 2rem; } }
-  @media (max-width: 40rem) { .process ol { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr; } .service > .btn { width: 100%; } }
+  @media (max-width: 40rem) { .process ol { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr; } .go .btn { width: 100%; } }
 </style>

@@ -1,0 +1,22 @@
+/* Shared by the enquiry and loan application forms. */
+.form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; background: var(--mist); border-top: 3px solid var(--red); padding: clamp(1.5rem, 4vw, 3.5rem); scroll-margin-top: calc(var(--header) + 1rem); }
+.form > * { grid-column: 1 / -1; }
+.form > .half { grid-column: auto; }
+.form h2 { font-size: var(--t-2); margin-bottom: 0.25rem; }
+.f > label { display: block; font-weight: 600; margin-bottom: 0.45rem; }
+.f :is(input:not([type=checkbox]), select, textarea) { width: 100%; min-height: 3.3rem; padding: 0.8rem 1rem; background: #fff; border: 1px solid #8d8686; border-radius: 0; transition: border-color 0.2s; }
+.f textarea { resize: vertical; display: block; }
+.f :is(input, select, textarea):focus-visible { outline-offset: 0; border-color: var(--red); }
+.f [aria-invalid] { border-color: var(--red); box-shadow: inset 3px 0 0 var(--red); }
+.hint { font-size: 0.92rem; color: var(--graphite); margin-top: 0.45rem; }
+.form .error { color: var(--red-deep); font-weight: 550; font-size: 0.95rem; margin-top: 0.4rem; }
+.check { display: grid; grid-template-columns: auto 1fr; gap: 0 0.85rem; }
+.check > label { font-weight: 400; margin: 0; }
+.check input { width: 1.3rem; height: 1.3rem; margin: 0.2rem 0 0; accent-color: var(--red); }
+.check .error { grid-column: 2; }
+.trap { position: absolute; left: -9999px; }
+.form .status { font-weight: 550; }
+.form .status:empty { display: none; }
+.form .status.bad { color: var(--red-deep); }
+.form .btn { justify-self: start; }
+@media (max-width: 36rem) { .form { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); } .form > .half { grid-column: 1 / -1; } .form .btn { width: 100%; } }

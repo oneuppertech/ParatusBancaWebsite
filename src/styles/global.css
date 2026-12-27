@@ -60,6 +60,8 @@ p { text-wrap: pretty; }
 .btn:hover svg, .link:hover svg { transform: translateX(0.3rem); }
 .btn.ghost { background: transparent; border-color: rgb(255 255 255 / 0.42); }
 .btn.ghost:hover { background: #fff; border-color: #fff; color: var(--black); }
+.btn.outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn.outline:hover { background: var(--ink); color: #fff; }
 .btn.white { background: #fff; border-color: #fff; color: var(--black); }
 .btn.white:hover { background: var(--black); border-color: var(--black); color: #fff; }
 .btn[disabled] { opacity: 0.6; cursor: progress; }

@@ -1,0 +1,72 @@
+---
+import '../styles/form.css';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/company';
+import { applicants, loanTypes } from '../lib/enquiry';
+import atlantic from '../assets/stills/atlantic.webp';
+const next = [
+  ['We contact you', 'Our team confirms the details and explains which documents are needed.'],
+  ['We complete our checks', 'We verify your identity and search credit bureau records, with your consent.'],
+  ['You receive a decision', 'If we can help, you get the cost and terms in writing before you accept.'],
+];
+---
+<Base title="Apply for a Loan" description="Start a loan application with KFK Paratus Ltd: personal, business, asset and education finance.">
+  <PageHero image={atlantic} lead="Tell us what you need. This starts your application; it does not commit you to a loan.">Apply for a Loan.</PageHero>
+  <section class="section"><div class="wrap grid">
+    <form class="form" novalidate data-email={company.email}>
+      <h2>Your application</h2>
+      <noscript><p class="status bad">This form needs JavaScript. Please email {company.email} instead.</p></noscript>
+      <div class="f half"><label for="type">Type of loan</label><select id="type" name="type" required><option value="">Choose a type</option>{Object.entries(loanTypes).map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+      <div class="f half"><label for="applicant">Who is it for?</label><select id="applicant" name="applicant" required><option value="">Choose one</option>{Object.entries(applicants).map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+      <div class="f half"><label for="amount">Amount needed (₦)</label><input id="amount" name="amount" inputmode="numeric" autocomplete="off" required maxlength="20" /></div>
+      <div class="f half"><label for="months">Repayment period (months)</label><input id="months" name="months" inputmode="numeric" autocomplete="off" required maxlength="3" /></div>
+      <div class="f"><label for="purpose">What is the loan for?</label><textarea id="purpose" name="purpose" rows="4" required maxlength="2000"></textarea></div>
+      <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="100" /></div>
+      <div class="f half"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+      <div class="f half"><label for="phone">Telephone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" /></div>
+      <p class="hint">Please do not send your BVN, bank details or identity documents through this form. We will ask for what we need separately.</p>
+      <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="f check"><input id="bureau" name="bureau" type="checkbox" value="yes" required /><label for="bureau">I consent to {company.name} searching my credit bureau records to assess this application.</label></div>
+      <div class="f check"><input id="consent" name="consent" type="checkbox" value="yes" required /><label for="consent">I agree that my details may be used to process this application, as described in the <a href="/privacy">Privacy Policy</a>.</label></div>
+      <button class="btn" type="submit">Submit Application<Icon name="arrow" /></button>
+      <p class="status" role="status" tabindex="-1"></p>
+    </form>
+    <aside>
+      <h2>What happens next</h2>
+      <ol>{next.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+      <p class="note">Submitting this form does not guarantee approval. Every loan is subject to verification, a credit bureau search, assessment and agreed terms. See our <a href="/responsible-lending">Responsible Lending policy</a>.</p>
+      <p>Prefer to talk? Call <a href={company.phoneHref}>{company.phone}</a>.</p>
+    </aside>
+  </div></section>
+</Base>
+<script>
+  import { validateLoan } from '../lib/enquiry';
+  import { setupForm } from '../scripts/form';
+  const form = document.querySelector<HTMLFormElement>('.form')!;
+  const { field } = setupForm(form, {
+    validate: validateLoan,
+    extra: { form: 'loan' },
+    names: ['type', 'applicant', 'amount', 'months', 'purpose', 'name', 'email', 'phone', 'bureau', 'consent'],
+    success: 'Thank you. Your application has been sent, and our team will contact you about the next step.',
+  });
+  const type = form.querySelector<HTMLSelectElement>('#type')!;
+  const wanted = new URLSearchParams(location.search).get('type');
+  if ([...type.options].some((o) => o.value === wanted)) type.value = wanted!;
+  const amount = field('amount')!;
+  amount.addEventListener('blur', () => {
+    const n = Number(amount.value.replace(/[₦,\s]/g, ''));
+    if (amount.value && Number.isFinite(n)) amount.value = n.toLocaleString('en-NG');
+  });
+</script>
+<style>
+  .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem clamp(2rem, 7vw, 7.5rem); align-items: start; }
+  aside h2 { font-size: var(--t-2); margin-bottom: 1.5rem; }
+  ol { counter-reset: s; } li { counter-increment: s; position: relative; padding: 1.3rem 0 1.3rem 3rem; border-top: 1px solid var(--line); }
+  li::before { content: counter(s); position: absolute; left: 0; top: 1.15rem; font: 500 2rem/1 var(--serif); font-variant-numeric: lining-nums; color: var(--red-text); }
+  li p { margin-top: 0.35rem; color: var(--graphite); }
+  aside > p { margin-top: 1.5rem; } .note { background: var(--mist); padding: 1.3rem 1.5rem; }
+  aside a { color: var(--red-text); }
+  @media (max-width: 60rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

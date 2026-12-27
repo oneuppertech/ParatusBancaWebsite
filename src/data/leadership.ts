@@ -15,6 +15,8 @@ export interface Leader {
   photo: ImageMetadata;
   summary?: string;
   bio: string[];
+  /** Dedicated profile page, if there is one. */
+  page?: string;
 }
 
 export const leaders: Leader[] = [
@@ -22,6 +24,7 @@ export const leaders: Leader[] = [
     name: 'Kanayo Frank Kemuwa',
     role: 'Co-Founder and Chief RegTech Officer',
     photo: kanayo,
+    page: '/founder',
     summary: 'Contributes to strategic direction, compliance, risk management and technology development.',
     bio: [
       'Kanayo Frank Kemuwa is a fintech entrepreneur and Co-Founder of Paratus, where he contributes to the company’s strategic direction, compliance, risk management and technology development.',

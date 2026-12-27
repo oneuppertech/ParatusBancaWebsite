@@ -1,0 +1,65 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/company';
+import { leaders } from '../data/leadership';
+const founder = leaders.find((l) => l.page === '/founder')!;
+const og = await getImage({ src: founder.photo, width: 900, format: 'jpg' });
+/* All text about the founder comes from the biography published on the company's previous website. */
+const strengths = [
+  ['Industry experience', 'Over a decade of experience across financial services, compliance, risk and regulatory technology.'],
+  ['Strategic leadership', 'Leading with a strong focus on regulation, technology and financial innovation.'],
+  ['Technology-driven thinking', 'Building practical solutions at the intersection of fintech and regulatory technology.'],
+];
+const focus = ['Lending and credit', 'Asset finance', 'Educational loans and exam financing', 'International remittance through approved and licensed partners'];
+const ld = { '@context': 'https://schema.org', '@type': 'Person', name: founder.name, jobTitle: founder.role, worksFor: { '@type': 'Organization', name: company.name }, url: new URL('/founder', Astro.site).href };
+---
+<Base title={`${founder.name}, Founder`} description="Kanayo Frank Kemuwa is a fintech entrepreneur and Co-Founder of Paratus, with over a decade of experience in financial services, risk, compliance and regulatory technology." image={og.src} type="profile">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="hero dark"><div class="wrap">
+    <div class="copy"><p class="kick">Meet the Founder</p><h1>{founder.name}</h1><p class="role">{founder.role}</p><p class="lead">A fintech entrepreneur building responsible, technology-driven financial services for individuals and businesses.</p></div>
+    <div class="photo"><Image src={founder.photo} alt={`Portrait of ${founder.name}`} widths={[480, 960]} sizes="(max-width: 60rem) 100vw, 42vw" loading="eager" fetchpriority="high" /></div>
+  </div></section>
+
+  <section class="quote"><figure class="wrap" data-reveal>
+    <blockquote class="serif">“Our ambition is to become a trusted force at the heart of financial services, enabling businesses to grow, connect and expand across Africa and beyond.”</blockquote>
+    <figcaption>{founder.name}</figcaption>
+  </figure></section>
+
+  <section class="section"><div class="wrap two">
+    <h2 data-reveal>Biography</h2>
+    <div class="prose" data-reveal>{founder.bio.slice(0, 2).map((p) => <p>{p}</p>)}</div>
+  </div></section>
+
+  <section class="dark section strengths"><div class="wrap"><dl>{strengths.map(([t, d]) => <div data-reveal><dt class="serif">{t}</dt><dd>{d}</dd></div>)}</dl></div></section>
+
+  <section class="section mist"><div class="wrap two">
+    <h2 data-reveal>Focus at Paratus</h2>
+    <div data-reveal><p class="lead">{founder.bio[2]}</p><ul>{focus.map((f) => <li class="serif">{f}</li>)}</ul></div>
+  </div></section>
+
+  <section class="vision"><div class="wrap" data-reveal><h2>A vision for accessible finance</h2><div><p class="lead">{founder.bio[3]}</p>
+    <div class="actions"><a class="btn white" href="/leadership">Meet the Leadership Team<Icon name="arrow" /></a><a class="btn ghost" href="/contact#enquiry">Get in Touch</a></div></div></div></section>
+</Base>
+<style>
+  .hero { overflow: hidden; background: radial-gradient(55% 90% at 78% 45%, rgb(121 11 27 / 0.6), transparent 75%), #111; }
+  .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; padding-top: calc(var(--header) + 2.5rem); }
+  .copy { padding-bottom: clamp(3.5rem, 8vw, 8rem); }
+  .kick { font-weight: 600; color: #fff; }
+  h1 { font-size: var(--t-hero); margin: 1rem 0 1.4rem; }
+  .role { color: #fff; font-size: 1.2rem; font-weight: 600; padding-left: 1rem; border-left: 3px solid var(--red); }
+  .hero .lead { margin-top: 1.75rem; max-width: 33rem; }
+  .photo img { width: 100%; aspect-ratio: 4 / 5; max-height: 46rem; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.05); }
+  .photo { border-bottom: 4px solid var(--red); }
+  .quote { background: linear-gradient(170deg, var(--red), var(--red-deep)); color: #fff; padding: clamp(4rem, 8vw, 8rem) 0; }
+  blockquote { margin: 0; font-size: clamp(2rem, 3.9vw, 4rem); line-height: 1.12; max-width: 26ch; text-indent: -0.42em; }
+  figcaption { margin-top: 2rem; font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem clamp(2rem, 7vw, 8rem); } .two h2 { font-size: var(--t-2); }
+  .strengths dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); }
+  .strengths dl > div { border-top: 1px solid rgb(255 255 255 / 0.35); padding-top: 1.5rem; } dt { font-size: var(--t-3); margin-bottom: 0.8rem; } dd { color: var(--on-dark); }
+  .mist ul { margin-top: 2.25rem; } .mist li { padding: 1rem 0; border-top: 1px solid var(--line); font-size: var(--t-3); line-height: 1.2; }
+  .vision { background: linear-gradient(120deg, #111 30%, var(--burgundy) 130%); color: #fff; padding: var(--section) 0; }
+  .vision .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem clamp(2rem, 7vw, 8rem); } .vision h2 { max-width: 11ch; } .vision p { color: var(--on-dark); margin-bottom: 2.25rem; }
+  @media (max-width: 60rem) { .hero .wrap, .two, .strengths dl, .vision .wrap { grid-template-columns: minmax(0, 1fr); } .copy { padding-bottom: 1rem; } }
+</style>

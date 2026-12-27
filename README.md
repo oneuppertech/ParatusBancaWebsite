@@ -20,7 +20,8 @@ The contact form's repeat-sender limit is held in memory, so on Vercel it applie
 ## Before launch
 
 - **Contact form:** set the variables in `.env.example` on the server. Until then the form says it is unavailable and gives the email address.
-- **Regulatory status:** `status` in `src/data/company.ts` was supplied by the company and is not independently verified. Add `regulator` and `licence` before launch.
+- **Regulatory status:** `status` in `src/data/company.ts` was supplied by the company and is not independently verified. Once `regulator` and `licence` are both filled in, the site shows them with a tick.
+- **WhatsApp:** the chat button uses `whatsapp` in `src/data/company.ts`. Confirm that the number is on WhatsApp.
 - **Logo:** traced from supplied artwork into `src/assets/brand`. Replace it with the designer's vector file if one exists.
 - **Biographies:** three of the four describe the role only. Each person should supply and approve their own.
 - **Press:** articles in `src/content/press` are samples. Set `sample: false` once approved; this also allows search engines to index them.

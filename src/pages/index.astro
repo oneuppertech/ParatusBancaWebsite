@@ -110,7 +110,7 @@ const reasons = [
 <style>
   .hero { position: relative; overflow: hidden; min-height: min(100svh, 66rem); display: grid; align-items: center; padding: var(--header) 0 0; background: radial-gradient(60% 75% at 72% 52%, rgb(121 11 27 / 0.62), rgb(121 11 27 / 0.16) 58%, transparent 80%), linear-gradient(115deg, #111 40%, #2a0910 100%); }
   .hero :global(.globe) { left: 40%; right: -3%; top: calc(var(--header) * 0.6); }
-  .hero :global(.globe button) { right: calc(var(--gutter) + 5%); }
+  .hero :global(.globe button) { right: auto; left: 8%; }
   .hero .wrap { position: relative; pointer-events: none; }
   .copy { width: min(47%, 42rem); padding-block: 3rem; }
   .copy a { pointer-events: auto; }
@@ -175,7 +175,7 @@ const reasons = [
     .hero { display: block; min-height: 0; padding-top: var(--header); }
     .copy { width: 100%; padding-block: 1.25rem 4rem; }
     .hero :global(.globe) { position: relative; inset: auto; height: min(100vw, 42rem); margin: 0 -8vw; }
-    .hero :global(.globe button) { right: calc(8vw + var(--gutter)); bottom: 0; }
+    .hero :global(.globe button) { left: auto; right: calc(8vw + var(--gutter)); bottom: 0; }
     .who .wrap, .why, .tech .wrap, .lead-section, .grid { grid-template-columns: minmax(0, 1fr); }
     .why .red { padding-block: 4rem; } .why h2 { position: static; }
     .why dl { padding: 2rem var(--gutter) 3rem; }

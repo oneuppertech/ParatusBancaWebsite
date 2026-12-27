@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
-import { categories, validate } from '../../lib/enquiry';
+import { applicants, categories, loanTypes, validate, validateLoan } from '../../lib/enquiry';
 
 export const prerender = false;
 
@@ -19,6 +19,24 @@ function limited(ip: string) {
 
 const reply = (status: number, body: object) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
+function enquiryMail(input: Record<string, unknown>) {
+  const { errors, data } = validate(input);
+  const category = categories[data.category];
+  return { errors, data, mail: {
+    subject: `[${category}] ${data.subject}`,
+    text: `Name: ${data.name}\nEmail: ${data.email}\nTelephone: ${data.phone}\nCategory: ${category}\n\n${data.message}\n`,
+  } };
+}
+
+function loanMail(input: Record<string, unknown>) {
+  const { errors, data } = validateLoan(input);
+  const amount = `NGN ${data.amount.toLocaleString('en-NG')}`;
+  return { errors, data, mail: {
+    subject: `[Loan Application] ${loanTypes[data.type]}, ${amount}`,
+    text: `Name: ${data.name}\nEmail: ${data.email}\nTelephone: ${data.phone}\nLoan type: ${loanTypes[data.type]}\nApplicant: ${applicants[data.applicant]}\nAmount: ${amount}\nPeriod: ${data.months} months\nCredit bureau search: consent given on the website at ${new Date().toISOString()}\n\nPurpose:\n${data.purpose}\n`,
+  } };
+}
+
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, { error: 'Unsupported content type.' });
   const raw = await request.text();
@@ -34,7 +52,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const elapsed = Number(input.elapsed);
   if (input.website || !(elapsed >= 3000)) return reply(200, { ok: true });
 
-  const { errors, data } = validate(input);
+  const loan = input.form === 'loan';
+  const { errors, data, mail } = loan ? loanMail(input) : enquiryMail(input);
   if (Object.keys(errors).length) return reply(422, { errors });
 
   const env = process.env;
@@ -54,8 +73,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       from: { name: 'KFK Paratus website', address: env.CONTACT_FROM || env.SMTP_USER },
       to: env.CONTACT_TO || 'kfk@paratusbanca.com',
       replyTo: { name: data.name, address: data.email },
-      subject: `[${categories[data.category]}] ${data.subject}`,
-      text: `Name: ${data.name}\nEmail: ${data.email}\nTelephone: ${data.phone}\nCategory: ${categories[data.category]}\n\n${data.message}\n`,
+      ...mail,
     });
   } catch (error) {
     console.error('Contact form: delivery failed.', error instanceof Error ? error.message : error);

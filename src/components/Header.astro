@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { nav } from '../data/company';
+import { applyLink, nav } from '../data/company';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`)) ? (path === href ? 'page' : 'true') : undefined;
 ---
@@ -9,9 +9,9 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
     <a class="home" href="/" aria-label="KFK Paratus Ltd, home"><Logo /></a>
     <nav aria-label="Primary" id="menu">
       <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
-      <a class="btn touch in-menu" href="/contact#enquiry">Get in Touch</a>
+      <div class="in-menu"><a class="btn" href={applyLink.href}>{applyLink.label}</a><a class="btn ghost" href="/contact#enquiry">Get in Touch</a></div>
     </nav>
-    <a class="btn touch" href="/contact#enquiry">Get in Touch</a>
+    <div class="cta"><a class="btn ghost touch talk" href="/contact#enquiry">Get in Touch</a><a class="btn touch" href={applyLink.href}><span>Apply<span class="long"> for a Loan</span></span></a></div>
     <button type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
   </div>
 </header>
@@ -31,21 +31,22 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
   button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
   header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => toggle(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('open')) { toggle(false); button.focus(); } });
-  matchMedia('(min-width: 68rem)').addEventListener('change', (e) => { if (e.matches) toggle(false); });
+  matchMedia('(min-width: 80rem)').addEventListener('change', (e) => { if (e.matches) toggle(false); });
 </script>
 <style>
   header { position: fixed; inset: 0 0 auto; z-index: 50; background: transparent; border-bottom: 1px solid transparent; transition: background 0.4s, border-color 0.4s; }
   header.solid { background: rgb(17 17 17 / 0.96); border-color: var(--line-dark); }
-  .bar { display: flex; align-items: center; gap: 2.5rem; height: var(--header); max-width: 96rem; margin: auto; padding-inline: var(--gutter); }
+  .bar { display: flex; align-items: center; gap: clamp(1.25rem, 2vw, 2.25rem); height: var(--header); max-width: 96rem; margin: auto; padding-inline: var(--gutter); }
   .home { text-decoration: none; margin-right: auto; position: relative; z-index: 2; }
-  ul { display: flex; gap: clamp(1.3rem, 2.3vw, 2.4rem); }
+  ul { display: flex; gap: clamp(1.1rem, 1.7vw, 2rem); }
   nav a:not(.btn) { position: relative; display: block; padding: 0.7rem 0; text-decoration: none; font-size: 0.98rem; font-weight: 500; white-space: nowrap; color: rgb(255 255 255 / 0.84); transition: color 0.25s; }
   nav a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.35rem; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
   nav a:hover, nav a[aria-current] { color: #fff; }
   nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
   .touch { min-height: 2.9rem; padding: 0.6rem 1.35rem; font-size: 0.98rem; white-space: nowrap; }
+  .cta { display: flex; gap: 0.6rem; }
   .in-menu, button { display: none; }
-  @media (max-width: 67.99rem) {
+  @media (max-width: 79.99rem) {
     .bar { gap: 1rem; }
     button { display: grid; place-content: center; gap: 7px; width: 2.9rem; height: 2.9rem; margin-right: -0.6rem; padding: 0; background: none; border: 0; position: relative; z-index: 2; cursor: pointer; }
     button i { width: 1.6rem; height: 1.5px; background: #fff; transition: transform 0.35s var(--ease); }
@@ -57,7 +58,8 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
     li { border-bottom: 1px solid var(--line-dark); }
     nav a:not(.btn) { font: 500 2rem/1.1 var(--serif); padding: 1rem 0; }
     nav a:not(.btn)::after { bottom: -1px; }
-    .in-menu { display: inline-flex; min-height: 3.5rem; }
+    .in-menu { display: grid; gap: 0.75rem; }
   }
-  @media (max-width: 30rem) { .bar > .touch { display: none; } }
+  @media (max-width: 40rem) { .talk { display: none; } }
+  @media (max-width: 30rem) { .long { display: none; } .touch { padding-inline: 1.1rem; } }
 </style>

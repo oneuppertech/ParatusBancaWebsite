@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
-import { statusLine } from '../data/company';
+import LenderStatus from '../components/LenderStatus.astro';
 import orbit from '../assets/stills/orbit.webp';
 import atlantic from '../assets/stills/atlantic.webp';
 const values = [
@@ -21,11 +21,11 @@ const values = [
   <section class="section"><div class="wrap two">
     <h2 data-reveal>Company overview</h2>
     <div data-reveal><p class="big serif">Paratus provides accessible financial solutions designed to support individuals and businesses.</p>
-      <p>From credit facilities and lending to payments and international remittance, we connect customers with practical financial options through trusted partners and digital platforms. Some of these services rely on banks and other licensed institutions, and we are open about where their role begins.</p><p class="status">{statusLine}</p></div>
+      <p>From credit facilities and lending to payments and international remittance, we connect customers with practical financial options through trusted partners and digital platforms. Some of these services rely on banks and other licensed institutions, and we are open about where their role begins.</p><div class="status"><LenderStatus /></div></div>
   </div></section>
 
   <section class="story"><Image src={atlantic} alt="Routes of light linking the Americas and Africa across the Atlantic" widths={[800, 1600]} sizes="(max-width: 60rem) 100vw, 50vw" />
-    <div class="mist"><h2>Our story</h2><p class="lead">Paratus started with a vision to simplify access to financial services.</p><p>At first, we focused on flexible financing. Today we support individuals and businesses through lending, asset finance, education finance and international remittance, with solutions designed to be professional, accessible, flexible and reliable.</p></div>
+    <div class="mist"><h2>Our story</h2><p class="lead">Paratus started with a vision to simplify access to financial services.</p><p>At first, we focused on flexible financing. Today we support individuals and businesses through lending, asset finance, education finance and international remittance, with solutions designed to be professional, accessible, flexible and reliable.</p><p><a class="link" href="/founder"><span>Meet our founder</span><Icon name="arrow" /></a></p></div>
   </section>
 
   <section class="vm dark"><div class="wrap">
@@ -52,7 +52,7 @@ const values = [
   .two h2 { font-size: var(--t-2); }
   .big { font-size: clamp(1.9rem, 3.1vw, 3.1rem); line-height: 1.16; margin-bottom: 2rem; }
   .big + p { max-width: 42rem; color: var(--graphite); }
-  .status { margin-top: 1.75rem; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 3px solid var(--red); font-weight: 600; }
+  .status { margin-top: 2rem; }
   .story { display: grid; grid-template-columns: 1fr 1fr; }
   .story img { width: 100%; height: 100%; min-height: 34rem; object-fit: cover; }
   .story > div { padding: clamp(3.5rem, 7vw, 7.5rem) clamp(1.5rem, 6vw, 7rem); align-content: center; }

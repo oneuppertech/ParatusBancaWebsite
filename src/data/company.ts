@@ -8,8 +8,9 @@ export const company = {
   shortName: 'KFK Paratus',
   city: 'Lagos, Nigeria',
   /**
-   * Regulatory status, as stated by the company. Add the regulator and licence number once
-   * confirmed, e.g. regulator: 'Central Bank of Nigeria', licence: '…'; both then appear beside it.
+   * Regulatory status, as stated by the company. Fill in both the regulator and the licence
+   * number, e.g. regulator: 'Central Bank of Nigeria', licence: '…', and the site shows them with
+   * a tick, so that customers can check the claim for themselves. Without both there is no tick.
    */
   status: 'Registered and approved lender (Other Financial Institution)',
   regulator: '',
@@ -17,6 +18,8 @@ export const company = {
   street: '14 Oremiji Street, Computer Village, Ikeja',
   phone: '+234 802 525 3804',
   phoneHref: 'tel:+2348025253804',
+  /** International format, digits only. Must be a number registered on WhatsApp. */
+  whatsapp: '2348025253804',
   email: 'kfk@paratusbanca.com',
   portal: 'https://partner.paratusbanca.com/login',
   /** Official profiles only, e.g. { name: 'LinkedIn', url: 'https://…' }. Hidden while empty. */
@@ -33,8 +36,9 @@ export const policies = [
   { label: 'Complaints', href: '/complaints' },
 ];
 
-/** One line, e.g. for the footer. */
-export const statusLine = [company.status, company.regulator && `regulated by the ${company.regulator}`, company.licence && `licence ${company.licence}`].filter(Boolean).join(', ');
+export const applyLink = { label: 'Apply for a Loan', href: '/apply' };
+
+export const licensed = Boolean(company.regulator && company.licence);
 
 export const nav = [
   { label: 'Home', href: '/' },
