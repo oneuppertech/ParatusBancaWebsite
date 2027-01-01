@@ -1,5 +1,6 @@
 /**
- * Corporate details as published on www.paratusbanca.com in December 2026.
+ * Corporate details as published on www.paratusbanca.com in December 2026, except
+ * the telephone number, which the company updated in January 2027.
  * The name and regulatory status were supplied by the company.
  * Leave a field empty rather than guess, and the site will omit it.
  */
@@ -16,10 +17,10 @@ export const company = {
   regulator: '',
   licence: '',
   street: '14 Oremiji Street, Computer Village, Ikeja',
-  phone: '+234 802 525 3804',
-  phoneHref: 'tel:+2348025253804',
+  phone: '+234 802 525 3877',
+  phoneHref: 'tel:+2348025253877',
   /** International format, digits only. Must be a number registered on WhatsApp. */
-  whatsapp: '2348025253804',
+  whatsapp: '2348025253877',
   email: 'kfk@paratusbanca.com',
   portal: 'https://partner.paratusbanca.com/login',
   /** Official profiles only, e.g. { name: 'LinkedIn', url: 'https://…' }. Hidden while empty. */
@@ -37,6 +38,8 @@ export const policies = [
 ];
 
 export const applyLink = { label: 'Apply for a Loan', href: '/apply' };
+
+export const whatsappHref = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent('Hello KFK Paratus, I would like to ask about your services.')}`;
 
 export const licensed = Boolean(company.regulator && company.licence);
 

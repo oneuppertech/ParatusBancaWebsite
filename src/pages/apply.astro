@@ -3,7 +3,8 @@ import '../styles/form.css';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { company } from '../data/company';
+import WhatsAppLogo from '../components/WhatsAppLogo.astro';
+import { company, whatsappHref } from '../data/company';
 import { applicants, loanTypes } from '../lib/enquiry';
 import atlantic from '../assets/stills/atlantic.webp';
 const next = [
@@ -37,7 +38,8 @@ const next = [
       <h2>What happens next</h2>
       <ol>{next.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
       <p class="note">Submitting this form does not guarantee approval. Every loan is subject to verification, a credit bureau search, assessment and agreed terms. See our <a href="/responsible-lending">Responsible Lending policy</a>.</p>
-      <p>Prefer to talk? Call <a href={company.phoneHref}>{company.phone}</a>.</p>
+      <p>Prefer to talk? Call <a href={company.phoneHref}>{company.phone}</a> or message us.</p>
+      <a class="wa-line" href={whatsappHref} target="_blank" rel="noopener noreferrer"><WhatsAppLogo size={28} />Chat on WhatsApp</a>
     </aside>
   </div></section>
 </Base>
@@ -67,6 +69,7 @@ const next = [
   li::before { content: counter(s); position: absolute; left: 0; top: 1.15rem; font: 500 2rem/1 var(--serif); font-variant-numeric: lining-nums; color: var(--red-text); }
   li p { margin-top: 0.35rem; color: var(--graphite); }
   aside > p { margin-top: 1.5rem; } .note { background: var(--mist); padding: 1.3rem 1.5rem; }
+  .wa-line { display: inline-flex; align-items: center; gap: 0.65rem; margin-top: 0.9rem; font-weight: 600; }
   aside a { color: var(--red-text); }
   @media (max-width: 60rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
